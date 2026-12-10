@@ -75,7 +75,25 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 
 /* plano real (Catastro) */
 .plano svg{display:block;width:100%;height:auto}
-.edif path{fill:#2a2521;transition:fill .2s}
+.edif path{fill:#2a2521;transition:fill .2s,stroke .2s}
+.edif path.u-o{fill:#776b60}
+.edif path.s-d{fill:url(#rayas);stroke:#2a2521;stroke-width:.35}
+.edif path.s-r{fill:none;stroke:#2a2521;stroke-width:.45;stroke-dasharray:1.2 .9}
+#g-plano .edif path{cursor:pointer}
+#g-plano .edif path.elegido{fill:var(--carmin);stroke:var(--carmin)}
+.curvas path{fill:none;stroke:#b3a48c;stroke-linejoin:round}
+.curvas path.maestra{stroke:#9a8a70}
+.curvas text{font-family:var(--mono);fill:#8f7f66;paint-order:stroke;stroke:var(--piedra);text-anchor:middle;dominant-baseline:central}
+.aerea{display:none}
+.mapa.aereo .aerea{display:inline}
+.mapa.aereo .curvas{display:none}
+.mapa.aereo .edif path,.mapa.aereo .edif path.u-o,.mapa.aereo .edif path.s-d,.mapa.aereo .edif path.s-r{fill:#1c191622;stroke:#f6f2ea;stroke-width:.4;stroke-dasharray:none}
+.mapa.aereo .camino{stroke:#f6f2ea}
+.mapa .lienzo{position:relative}
+.capas{position:absolute;left:8px;bottom:8px;display:flex;border:1px solid var(--tinta);background:var(--piedra);box-shadow:0 6px 16px -10px #000a}
+.capas button{border:0;background:none;padding:7px 10px 6px;color:var(--tinta2);cursor:pointer;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
+.capas button+button{border-left:1px solid var(--linea)}
+.capas button.on{background:var(--tinta);color:var(--piedra)}
 .edif path.con-casa{fill:#3b2a28;cursor:pointer}
 .edif path.con-casa.elegido,.edif path.con-casa:hover{fill:var(--carmin)}
 .casa-txt{font-family:var(--serif);font-style:italic;fill:var(--piedra);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#2a2521;pointer-events:none}
@@ -120,9 +138,15 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .tj-t .mono{color:var(--gris);display:block}
 .tj-t strong{display:block;font-weight:400;font-style:italic;font-size:26px;line-height:1.05;margin-top:2px}
 .tj-t em{display:block;font-style:normal;font-size:17px;color:var(--tinta2);line-height:1.3;margin-top:5px}
+.tj-t em.edif-dato{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);margin-top:7px}
 .tj-t em a{font-family:var(--mono);font-size:11px;color:var(--carmin)}
 .tj-t>a{display:inline-block;margin-top:9px;color:var(--carmin);border-bottom:1px solid currentColor}
 .tj-x{position:absolute;right:6px;top:4px;border:0;background:none;font:300 26px/1 var(--serif);color:var(--gris);cursor:pointer;padding:4px 8px}
+.leyenda i.ed{border-radius:0;background:#2a2521}
+.leyenda i.ed.o{background:#776b60}
+.leyenda i.ed.d{background:repeating-linear-gradient(45deg,#2a2521 0 1px,transparent 1px 3px);outline:1px solid #2a2521;outline-offset:-1px}
+.leyenda i.ed.r{background:none;border:1px dashed #2a2521}
+.leyenda i.cv{width:18px;height:0;border-radius:0;border-top:1px solid #9a8a70}
 .leyenda i.lin{width:18px;height:0;border-radius:0;border-top:2px dotted var(--carmin)}
 .leyenda b{font-weight:400}
 .camino{fill:none;stroke:#2a2521;stroke-linecap:round;stroke-linejoin:round}
@@ -324,8 +348,9 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
       <div class="cap-tit"><span class="mono n">II</span><span class="mono">El recorrido</span><h2>El plano</h2></div>
       <div class="plano mapa" id="g-plano"></div>
       <div class="tarjeta" id="g-tarjeta" aria-live="polite"></div>
-      <div class="leyenda mono"><span><i style="background:var(--carmin)"></i>Lona</span><span><i class="lin"></i><b id="g-recorrido"></b></span><span><i style="border:1.5px solid var(--tinta)"></i>Referencia</span><span><i style="border:1.5px solid var(--tinta);border-radius:0"></i>Panel del mapa</span></div>
-      <p class="fuente mono">Toca una lona o una casa con nombre · Edificios: Dirección General del Catastro</p>
+      <div class="leyenda mono"><span><i style="background:var(--carmin)"></i>Lona</span><span><i class="lin"></i><b id="g-recorrido"></b></span><span><i style="border:1.5px solid var(--tinta)"></i>Referencia</span><span><i style="border:1.5px solid var(--tinta);border-radius:0"></i>Panel del mapa</span>
+        <span><i class="ed"></i>Vivienda</span><span><i class="ed o"></i>Corral, almacén u otro uso</span><span><i class="ed d"></i>Deteriorado</span><span><i class="ed r"></i>En ruina</span><span><i class="cv"></i>Curvas de nivel cada 2 m</span></div>
+      <p class="fuente mono">Toca una lona o cualquier edificio · Edificios, usos y direcciones: Dirección General del Catastro · Relieve (MDT 5 m) y foto aérea (PNOA 2024): © Instituto Geográfico Nacional</p>
     </section>
 
     <section class="capitulo" id="casas">
@@ -449,6 +474,9 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   var CASAS_PLANO = {};
   (E.casasPlano || []).forEach(function(c){ CASAS_PLANO[c.edificio] = c.casa; });
   var VER_EDIFICIOS = /[?&]edificios\b/.test(location.search);
+  // desnivel del tramo que llega a la lona n (el 1 sale del panel)
+  var desnivel = function(n){ if (!PL.alturas) return null; return PL.alturas[n-1] - (n > 1 ? PL.alturas[n-2] : PL.alturaPanel); };
+  var cuesta = function(d){ return d === null ? "" : d >= 2 ? " · sube " + d + " m" : d <= -2 ? " · baja " + (-d) + " m" : " · llano"; };
   var minutos = function(m){ return Math.max(5, Math.round(m / 50 / 5) * 5); };   // a paso tranquilo, unos 3 km/h
 
   function vbInicial(activo){
@@ -459,8 +487,21 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   function plano(activo){
     var W = PL.ancho, H = PL.alto, z = activo ? 0.5 : 1, vb = vbInicial(activo), arriba = [];
     var s = '<svg viewBox="' + vb.join(" ") + '" role="img" aria-label="Plano de Coscojuela de Fantova con las lonas y el recorrido">';
+    s += '<defs><pattern id="rayas" width="1.4" height="1.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.4" height="1.4" fill="#d9d0c1"/><path d="M0 0V1.4" stroke="#2a2521" stroke-width=".5"/></pattern></defs>';
+    s += '<image class="aerea" href="fotos/aereo.jpg" x="0" y="0" width="' + W + '" height="' + H + '" preserveAspectRatio="none"/>';
+    // relieve: curvas cada 2 m, maestras cada 10 m con su altitud
+    var rotuladas = {};
+    s += '<g class="curvas">' + (PL.curvas || []).map(function(c){
+      var m = c.z % 10 === 0, r = '<path' + (m ? ' class="maestra"' : '') + ' d="' + c.d + '" stroke-width="' + (m ? 0.45 : 0.22) * z + '"/>';
+      if (m && !rotuladas[c.z]) {
+        var pts = c.d.slice(1).split(" L").map(function(q){ return q.split(" ").map(Number); }).filter(function(q){ return q[0] > 8 && q[0] < W - 8 && q[1] > 8 && q[1] < H - 8; });
+        if (pts.length > 6) { var q = pts[Math.floor(pts.length / 2)]; rotuladas[c.z] = 1; r += '<text x="' + q[0] + '" y="' + q[1] + '" font-size="' + 2.6 * z + '" stroke-width="' + 1.4 * z + '">' + c.z + '</text>'; }
+      }
+      return r;
+    }).join("") + '</g>';
     s += '<g class="edif">' + PL.edificios.map(function(e){
-      return '<path d="' + e.d + '" data-e="' + e.n + '"' + (CASAS_PLANO[e.n] ? ' class="con-casa"' : '') + '/>';
+      var cls = (CASAS_PLANO[e.n] ? "con-casa " : "") + (e.u && e.u !== "v" ? "u-o " : "") + (e.s ? "s-" + e.s : "");
+      return '<path d="' + e.d + '" data-e="' + e.n + '"' + (cls.trim() ? ' class="' + cls.trim() + '"' : '') + '/>';
     }).join("") + '</g>';
     (PL.caminos || []).forEach(function(c){ s += '<path class="camino" d="' + c + '" stroke-width="1.6"/>'; });
     // recorrido por las calles: tramo k va de la lona k a la k+1 (el tramo 0 sale del panel)
@@ -476,6 +517,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     s += t(46, 36, "Lo Barrio", "zona", 0, 10) + t(2, 118, "Lo Lugar", "zona", 0, 10) + t(150, 172, "Soldevilla", "zona", 0, 10);
     s += t(36, 186, "Calle Mayor", "rotulo", 15, 3.6) + t(80, 176, "Iglesia", "rotulo", -40, 3.6) + t(62, 129, "Del Mayo", "rotulo", -55, 3.6);
     s += t(40, 143, "Santa Bárbara", "rotulo", -3, 3.6) + t(98, 236, "Rosario", "rotulo", -75, 3.6) + t(62, 205, "Los Huertos", "rotulo", 0, 3.6);
+    s += t(6, 132, "Puerta Falsa", "rotulo", -70, 3) + t(30, 8, "Camino de Naval", "rotulo", 62, 3.2);
     PL.refs.forEach(function(r){
       s += '<circle class="ref" cx="' + r.p[0] + '" cy="' + r.p[1] + '" r="' + (2.6 * z) + '" stroke-width="' + (0.9 * z) + '"/>';
       s += t(r.p[0] + 4 * z, r.p[1] + 1.3 * z, r.t, "rotulo", 0, 3.6);
@@ -510,7 +552,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   function montarMapa(caja, activo, alTocar){
     caja.innerHTML = '<div class="barra-m"><button type="button" class="m-yo mono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>Dónde estoy</button>'
       + '<div class="mandos"><button type="button" class="m-mas" aria-label="Acercar">+</button><button type="button" class="m-menos" aria-label="Alejar">−</button></div></div>'
-      + '<div class="lienzo">' + plano(activo) + '</div><p class="m-estado mono"></p><p class="m-ayuda mono">Con dos dedos: ampliar y mover el plano</p>';
+      + '<div class="lienzo">' + plano(activo) + '<div class="capas"><button type="button" class="on" data-c="plano">Plano</button><button type="button" data-c="aereo">Aérea</button></div></div><p class="m-estado mono"></p><p class="m-ayuda mono">Con dos dedos: ampliar y mover el plano</p>';
     var svg = caja.querySelector(".lienzo svg"), base = vbInicial(activo), vb = base.slice();
     var MAXW = activo ? 150 : PL.ancho, MINW = 28;
     function aplicar(){
@@ -561,6 +603,12 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
       if (alTocar) alTocar(e, svg);
     }, true);
     caja.querySelector(".m-yo").onclick = function(){ localizar(); };
+    [].forEach.call(caja.querySelectorAll(".capas button"), function(b){
+      b.onclick = function(){
+        caja.classList.toggle("aereo", b.getAttribute("data-c") === "aereo");
+        [].forEach.call(caja.querySelectorAll(".capas button"), function(x){ x.classList.toggle("on", x === b); });
+      };
+    });
     var mapa = { caja: caja, svg: svg, centrar: function(x, y){ if (x < vb[0] || x > vb[0] + vb[2] || y < vb[1] || y > vb[1] + vb[3]) { vb[0] = x - vb[2] / 2; vb[1] = y - vb[3] / 2; aplicar(); } } };
     MAPAS.push(mapa); aplicar(); pintarYo(mapa);
     return mapa;
@@ -623,13 +671,27 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   function tarjetaLona(n){
     var f = F[n-1];
     return '<img src="' + esc(f.img) + '" alt=""><div class="tj-t"><span class="mono">Lona ' + dos(n) + (n > 1 ? ' · a ' + PL.tramos[n-1].metros + ' m de la ' + dos(n-1) : ' · la primera') + '</span>'
-      + '<strong>' + esc(titulo(f, n-1)) + '</strong><em>' + esc(corto(f)) + '</em><a class="mono" href="' + url(n) + '">Ver la lona →</a></div>';
+      + '<strong>' + esc(titulo(f, n-1)) + '</strong><em>' + esc(corto(f)) + '</em>' + (PL.alturas ? '<em class="edif-dato">A ' + PL.alturas[n-1] + ' m de altitud</em>' : '') + '<a class="mono" href="' + url(n) + '">Ver la lona →</a></div>';
+  }
+  var EDIF = {}; PL.edificios.forEach(function(e){ EDIF[e.n] = e; });
+  var USOS = { v: "Vivienda", a: "Corral, pajar o almacén", i: "Nave o taller", p: "Edificio público" };
+  function fichaEdificio(n){
+    var e = EDIF[n]; if (!e) return "";
+    var bits = [USOS[e.u] || "Edificio"];
+    if (e.s === "d") bits.push("deteriorado"); else if (e.s === "r") bits.push("en ruina");
+    bits.push(e.a ? "construido hacia " + e.a : "antiguo, sin fecha");
+    return '<em class="edif-dato">' + esc(bits.join(" · ")) + '</em>';
+  }
+  function tarjetaEdificio(n){
+    var e = EDIF[n];
+    return '<div class="tj-t"><span class="mono">' + (VER_EDIFICIOS ? 'Edificio ' + n : 'Edificio') + '</span><strong>' + esc(e.dir || "Sin dirección") + '</strong>' + fichaEdificio(n)
+      + '<em style="font-size:14px">¿Sabes de qué casa es? Cuéntanoslo en <a href="https://www.instagram.com/' + esc(E.instagram) + '/" target="_blank" rel="noopener">@' + esc(E.instagram) + '</a></em></div>';
   }
   function tarjetaCasa(e){
     var nombre = CASAS_PLANO[e], gente = [], lonas = [];
     F.forEach(function(f, i){ (f.personas || []).forEach(function(p){ if (p.casa && claveCasa(p.casa).toLowerCase() === nombre.toLowerCase()) gente.push({ p: p, n: i + 1 }); }); });
     Object.keys(PL.edificioDeLona).forEach(function(n){ if (PL.edificioDeLona[n] === e && F[n-1].lona && /casa/i.test(F[n-1].lona)) lonas.push(+n); });
-    var html = '<div class="tj-t"><span class="mono">Casa</span><strong>' + esc(nombre) + '</strong>';
+    var html = '<div class="tj-t"><span class="mono">Casa' + (EDIF[e] && EDIF[e].dir ? ' · ' + esc(EDIF[e].dir) : '') + '</span><strong>' + esc(nombre) + '</strong>' + fichaEdificio(e);
     if (gente.length) html += '<em>' + gente.map(function(g){ return esc(g.p.nombre) + ' <a href="' + url(g.n) + '">' + dos(g.n) + '</a>'; }).join(" · ") + '</em>';
     if (lonas.length) html += '<em>En su fachada está la lona ' + lonas.map(function(n){ return '<a href="' + url(n) + '">' + dos(n) + '</a>'; }).join(", ") + '</em>';
     if (!gente.length && !lonas.length) html += '<em>Aún no tenemos a nadie de esta casa en las lonas.</em>';
@@ -637,10 +699,10 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   }
   function tocarGeneral(e, svg){
     var pt = e.target.closest(".pt"), ed = e.target.closest("path[data-e]"), caja = $("g-tarjeta");
-    [].forEach.call(svg.querySelectorAll(".pt.elegido, .con-casa.elegido"), function(el){ el.classList.remove("elegido"); });
+    [].forEach.call(svg.querySelectorAll(".elegido"), function(el){ el.classList.remove("elegido"); });
     if (pt) { e.preventDefault(); pt.classList.add("elegido"); caja.innerHTML = '<button type="button" class="tj-x" aria-label="Cerrar">×</button>' + tarjetaLona(+pt.getAttribute("data-n")); }
     else if (ed && CASAS_PLANO[+ed.getAttribute("data-e")]) { ed.classList.add("elegido"); caja.innerHTML = '<button type="button" class="tj-x" aria-label="Cerrar">×</button>' + tarjetaCasa(+ed.getAttribute("data-e")); }
-    else if (ed && VER_EDIFICIOS) { caja.innerHTML = '<button type="button" class="tj-x" aria-label="Cerrar">×</button><div class="tj-t"><span class="mono">Edificio</span><strong>Número ' + ed.getAttribute("data-e") + '</strong></div>'; }
+    else if (ed) { ed.classList.add("elegido"); caja.innerHTML = '<button type="button" class="tj-x" aria-label="Cerrar">×</button>' + tarjetaEdificio(+ed.getAttribute("data-e")); }
     else return;
     caja.className = "tarjeta on";
     caja.querySelector(".tj-x").onclick = function(){ caja.className = "tarjeta"; [].forEach.call(svg.querySelectorAll(".elegido"), function(el){ el.classList.remove("elegido"); }); };
@@ -665,7 +727,8 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   }).join("");
   $("g-cerca-b").onclick = function(){ localizar(); };
   montarMapa($("g-plano"), 0, tocarGeneral);
-  $("g-recorrido").textContent = "Recorrido · " + PL.metros + " m · unos " + minutos(PL.metros) + " minutos";
+  var subida = 0; for (var k = 1; k <= N; k++) { var dd = desnivel(k); if (dd > 0) subida += dd; }
+  $("g-recorrido").textContent = "Recorrido · " + PL.metros + " m · unos " + minutos(PL.metros) + " minutos" + (PL.alturas ? " · sube " + subida + " m" : "");
   // índice de casas
   (function(){
     var casas = {}, otras = {}, vistos = {};
@@ -744,7 +807,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
       var a = PL.puntos[n-1], b = PL.puntos[n], rumbo = (Math.atan2(b[0] - a[0], a[1] - b[1]) * 180 / Math.PI + 360) % 360;
       var hacia = ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"][Math.round(rumbo / 45) % 8];
       $("f-sig").href = url(n+1);
-      $("f-sig").innerHTML = '<span class="mono">Siguiente lona · ' + dos(n+1) + '</span><div class="sig-c"><img src="' + esc(F[n].img) + '" alt=""><div><strong>' + esc(F[n].lona || titulo(F[n], n)) + '</strong><em>A ' + PL.tramos[n].metros + ' m · hacia el ' + hacia + '</em></div></div><span class="fl">→</span>';
+      $("f-sig").innerHTML = '<span class="mono">Siguiente lona · ' + dos(n+1) + '</span><div class="sig-c"><img src="' + esc(F[n].img) + '" alt=""><div><strong>' + esc(F[n].lona || titulo(F[n], n)) + '</strong><em>A ' + PL.tramos[n].metros + ' m · hacia el ' + hacia + cuesta(desnivel(n+1)) + '</em></div></div><span class="fl">→</span>';
     }
     else { $("f-sig").href = url(0); $("f-sig").innerHTML = '<span class="mono">Fin del recorrido</span><strong>Volver al proyecto</strong><span class="fl">→</span>'; }
     $("f-ant").textContent = n > 1 ? "← Lona " + dos(n-1) : "";
