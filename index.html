@@ -33,6 +33,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
 body{background:var(--piedra);color:var(--tinta);font-family:var(--serif);font-size:20px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:lining-nums}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.35;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .33  0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -251,8 +252,70 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .cifras table{border-collapse:collapse;margin-top:10px;width:100%;font-family:var(--mono);font-size:11px;color:var(--tinta2)}
 .cifras td,.cifras th{padding:5px 0;border-bottom:1px solid var(--linea);text-align:left;font-weight:400}
 .cifras td+td,.cifras th+th{text-align:right}
-.hitos{list-style:none;margin-top:56px;border-left:1px solid var(--tinta);padding-left:22px}
-.hitos>li{position:relative;padding-bottom:30px}
+/* línea del tiempo: marcador fijo, épocas, progreso */
+.linea{position:relative;margin-top:44px}
+.marcador{position:sticky;top:0;z-index:20;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;background:var(--piedra);padding:10px 0 8px;border-bottom:1px solid var(--tinta);margin:0 calc(var(--m) * -1);padding-left:var(--m);padding-right:var(--m)}
+.marcador .ano{font-weight:300;font-size:46px;line-height:.9;letter-spacing:-.02em;color:var(--carmin);min-width:0;transition:opacity .25s,transform .25s}
+.marcador .ano.cambia{opacity:0;transform:translateY(-6px)}
+.marcador .epo{color:var(--gris);text-align:right;padding-bottom:3px}
+.epocas-h{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px 0 0;padding-bottom:2px}
+.epocas-h::-webkit-scrollbar{display:none}
+.epocas-h button{flex:none;border:1px solid var(--tinta);background:none;color:var(--tinta);padding:7px 10px 6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.epocas-h button.on{background:var(--tinta);color:var(--piedra)}
+.hitos{list-style:none;margin-top:26px;border-left:1px solid var(--linea);padding-left:22px;position:relative}
+.hitos .prog{position:absolute;left:-1px;top:0;width:2px;height:0;background:var(--carmin);pointer-events:none}
+.hitos>li{position:relative;padding-bottom:34px}
+.hitos>li.hito{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.hitos>li.hito.vis{opacity:1;transform:none}
+.hitos>li.hito.actual::before{background:var(--carmin);border-color:var(--carmin)}
+@media (prefers-reduced-motion:reduce){.hitos>li.hito{opacity:1;transform:none;transition:none}}
+.hitos>li.sep{padding:18px 0 30px;scroll-margin-top:84px}
+.hitos>li.sep::before{left:-28.5px;top:22px;width:12px;height:12px;border-radius:0;background:var(--tinta);border-color:var(--tinta);transform:rotate(45deg)}
+.sep .mono{color:var(--gris)!important}
+.sep h4{font-weight:300;font-size:40px;line-height:1;letter-spacing:-.01em;margin:4px 0 6px}
+.sep p{font-style:italic;color:var(--tinta2);font-size:19px}
+.hitos .cita-h{margin:12px 0 14px;padding-left:16px;border-left:2px solid var(--carmin);font-style:italic;font-weight:300;font-size:25px;line-height:1.25;color:var(--tinta)}
+.hitos .cita-h cite{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-top:8px}
+.img-h{margin:12px 0 14px}
+.img-h button{display:block;width:100%;border:0;padding:6px;background:#f6f2ea;cursor:zoom-in;box-shadow:0 1px 0 #00000014,0 18px 34px -24px #3a281866}
+.img-h img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;object-position:top;filter:sepia(.2)}
+.hitos .img-h figcaption{color:var(--gris);margin-top:7px;font-size:9px;display:block}
+.txt-h.corto{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mas-h{border:0;background:none;color:var(--carmin);cursor:pointer;padding:6px 0 0;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.mosaico{display:grid;gap:10px;margin:14px 0}
+.tesela{display:block;width:100%;text-align:left;border:0;cursor:pointer;padding:14px 14px 12px;background-color:#f3efe6;background-image:linear-gradient(90deg,#d9d1c2 1px,transparent 1px),linear-gradient(#d9d1c2 1px,transparent 1px);background-size:7px 7px;box-shadow:inset 0 0 0 3px #f3efe6,inset 0 0 0 4px #b9ad98}
+.tesela .lat{display:block;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.15;letter-spacing:.12em;word-break:break-word;color:transparent;background-color:#1f3550;background-image:linear-gradient(90deg,#f3efe6 1px,transparent 1px),linear-gradient(#f3efe6 1px,transparent 1px);background-size:3px 3px;-webkit-background-clip:text;background-clip:text}
+.tesela .tr{display:block;max-height:0;overflow:hidden;opacity:0;font-style:italic;font-size:18px;color:var(--tinta);transition:max-height .4s,opacity .4s,margin .4s}
+.tesela.on .tr{max-height:120px;opacity:1;margin-top:8px}
+.tesela .pista{display:block;margin-top:8px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.tesela.on .pista{display:none}
+.gente{margin:14px 0 6px}
+.gente .casas-g{display:flex;flex-wrap:wrap;gap:4px}
+.gente .casa-g{border:0;background:none;padding:0;width:24px;height:24px;cursor:pointer;opacity:0;transform:translateY(6px) scale(.8);transition:opacity .4s,transform .4s}
+.gente .casa-g svg{display:block;width:24px;height:24px}
+.gente .casa-g path{fill:var(--tinta)}
+.gente .casa-g.on path{fill:var(--carmin)}
+.vis .gente .casa-g{opacity:1;transform:none}
+.gente svg.puntos{display:block;width:100%;height:auto}
+.gente .pp{fill:var(--tinta);opacity:0;transition:opacity .25s}
+.gente .pv{fill:none;stroke:var(--linea);stroke-width:1}
+.vis .gente .pp{opacity:1}
+.hitos .gente .pie-g{color:var(--gris);margin-top:8px;min-height:1.6em;font-size:10px;line-height:1.5;display:block}
+.hitos .gente .pie-g b{color:var(--carmin);font-weight:500}
+.ver-lugar{border:1px solid var(--tinta);background:none;color:var(--tinta);cursor:pointer;margin-top:12px;padding:8px 11px 7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center}
+.ver-lugar svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6}
+.nombres-h{margin-top:8px}
+.nombres-h summary{cursor:pointer;list-style:none;color:var(--gris)}
+.nombres-h summary::-webkit-details-marker{display:none}
+.nombres-h summary::before{content:"+ ";color:var(--carmin)}
+.nombres-h[open] summary::before{content:"− "}
+.visor{position:fixed;inset:0;z-index:95;background:#1c1916f2;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.visor.on{display:flex}
+.visor img{max-width:100%;max-height:82vh;box-shadow:0 30px 60px -20px #000}
+.visor p{position:absolute;left:20px;right:20px;bottom:20px;color:#d8cfc0;text-align:center}
+.alrededor .destaca{animation:destaca 1.2s ease-out 3}
+@keyframes destaca{0%{stroke:var(--carmin);stroke-width:1.3}50%{stroke:var(--carmin);stroke-width:5}100%{stroke-width:1.3}}
+.foco-plano{fill:none;stroke:var(--carmin);stroke-width:1.2;animation:onda 1.8s ease-out 3;transform-box:fill-box;transform-origin:center}
 .hitos>li::before{content:"";position:absolute;left:-26.5px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--piedra);border:1px solid var(--tinta)}
 .hitos>li.cifra::before{background:var(--carmin);border-color:var(--carmin)}
 .hitos .mono{color:var(--carmin);display:block}
@@ -436,7 +499,11 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
         <p class="fuente mono" id="h-fuente-v"></p>
         <details class="cifras mono"><summary>Ver las cifras</summary><table id="h-tabla"></table></details>
       </figure>
-      <ol class="hitos" id="h-hitos"></ol>
+      <div class="linea" id="h-linea">
+        <div class="marcador" id="h-marcador" aria-hidden="true"><span class="ano" id="h-ano"></span><span class="epo mono" id="h-epo"></span></div>
+        <nav class="epocas-h" id="h-epocas" aria-label="Épocas"></nav>
+        <ol class="hitos" id="h-hitos"></ol>
+      </div>
       <figure class="alrededor" id="h-alrededor">
         <div class="vecinos-cab mono"><span><b>Alrededores</b></span><span>3 km a la redonda</span></div>
         <div id="h-mapa"></div>
@@ -514,6 +581,8 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   </div></div>
   <div class="io-pie"><div class="io-puntos" id="io-puntos"><i class="on"></i><i></i><i></i></div><button type="button" class="io-sig mono" id="io-sig">Siguiente <b>→</b></button></div>
 </div>
+
+<div class="visor" id="visor" role="dialog" aria-label="Imagen ampliada"><img alt=""><p class="mono"></p></div>
 
 <nav class="barra" aria-label="Secciones">
   <a href="./#delante" data-s="delante"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6"/><rect x="11.5" y="2.5" width="6" height="6"/><rect x="2.5" y="11.5" width="6" height="6"/><rect x="11.5" y="11.5" width="6" height="6"/></svg>Fotos</a>
@@ -695,7 +764,9 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
         [].forEach.call(caja.querySelectorAll(".capas button"), function(x){ x.classList.toggle("on", x === b); });
       };
     });
-    var mapa = { caja: caja, svg: svg, centrar: function(x, y){ if (x < vb[0] || x > vb[0] + vb[2] || y < vb[1] || y > vb[1] + vb[3]) { vb[0] = x - vb[2] / 2; vb[1] = y - vb[3] / 2; aplicar(); } } };
+    var mapa = { caja: caja, svg: svg,
+      enfocar: function(x, y, w){ vb[2] = w; vb[3] = w * base[3] / base[2]; vb[0] = x - w / 2; vb[1] = y - vb[3] / 2; aplicar(); },
+      centrar: function(x, y){ if (x < vb[0] || x > vb[0] + vb[2] || y < vb[1] || y > vb[1] + vb[3]) { vb[0] = x - vb[2] / 2; vb[1] = y - vb[3] / 2; aplicar(); } } };
     MAPAS.push(mapa); aplicar(); pintarYo(mapa);
     return mapa;
   }
@@ -812,7 +883,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     return '<li><a href="' + url(n) + '" data-n="' + n + '"' + (VISTAS.indexOf(n) >= 0 ? ' class="visto"' : '') + ' aria-label="Lona ' + n + ': ' + esc(corto(f)) + '"><span class="mf"><img src="' + esc(f.img) + '" alt="" loading="lazy"><span class="mn">' + dos(n) + '</span></span><span class="ml">' + esc(titulo(f, i)) + '</span></a></li>';
   }).join("");
   $("g-cerca-b").onclick = function(){ localizar(); };
-  montarMapa($("g-plano"), 0, tocarGeneral);
+  var MAPA_G = montarMapa($("g-plano"), 0, tocarGeneral);
   var subida = 0; for (var k = 1; k <= N; k++) { var dd = desnivel(k); if (dd > 0) subida += dd; }
   $("g-recorrido").textContent = "Recorrido · " + PL.metros + " m · unos " + minutos(PL.metros) + " minutos" + (PL.alturas ? " · sube " + subida + " m" : "");
   // ---------- historia del pueblo ----------
@@ -883,11 +954,120 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
         io.observe(fig);
       }
     } else $("h-vecinos").style.display = "none";
-    $("h-hitos").innerHTML = (Hh.hitos || []).map(function(h){
-      return '<li' + (/^\d+ vecinos$/.test(h.titulo) ? ' class="cifra"' : '') + '><span class="mono">' + esc(h.cuando) + '</span><h3>' + esc(h.titulo) + '</h3><p>' + esc(h.texto) + '</p>'
-        + (h.lista ? '<ol class="lista-h">' + h.lista.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join("") + '</ol>' : '')
+    // ---- línea del tiempo
+    var H = Hh.hitos || [], EPO = {}; (Hh.epocas || []).forEach(function(e, i){ EPO[e.id] = { e: e, i: i }; });
+    var romano = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+    var marca = function(h){
+      if (h.marca) return h.marca;
+      var m = /\d{4}/.exec(h.cuando); if (m) return m[0];
+      m = /Siglos? ([IVXL]+)/.exec(h.cuando); if (m) return "s. " + m[1];
+      return /^Cada/.test(h.cuando) ? "Cada año" : "—";
+    };
+    var CASA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7V20H4z"/></svg>';
+    var gente = function(h, k){
+      var g = h.gente; if (!g) return "";
+      if (g.tipo === "casa") {
+        var nombres = h.lista || [];
+        return '<div class="gente" data-k="' + k + '"><div class="casas-g">' + Array.apply(null, Array(g.n)).map(function(_, i){
+          return '<button type="button" class="casa-g" data-i="' + i + '" style="transition-delay:' + (i * 35) + 'ms" aria-label="Casa ' + (i + 1) + (nombres[i] ? ': ' + esc(nombres[i]) : '') + '">' + CASA + '</button>';
+        }).join("") + '</div><p class="pie-g mono">' + g.n + ' ' + esc(g.unidad) + (nombres.length ? ' · toca una casa' : '') + '</p></div>';
+      }
+      var de = g.de || g.n, cols = 21, r = 3.2, paso = 9.4, filas = Math.ceil(de / cols), w = cols * paso, hgt = filas * paso;
+      var svgp = '<svg class="puntos" viewBox="0 0 ' + w + ' ' + hgt + '" role="img" aria-label="' + g.n + ' de ' + de + '">';
+      for (var i = 0; i < de; i++) {
+        var cx = (i % cols) * paso + paso / 2, cy = Math.floor(i / cols) * paso + paso / 2;
+        svgp += i < g.n ? '<circle class="pp" cx="' + cx + '" cy="' + cy + '" r="' + r + '" style="transition-delay:' + Math.min(i * 4, 1400) + 'ms"/>' : '<circle class="pv" cx="' + cx + '" cy="' + cy + '" r="' + (r - .5) + '"/>';
+      }
+      return '<div class="gente">' + svgp + '</svg><p class="pie-g mono"><b>' + g.n + '</b> ' + esc(g.unidad) + (g.n < de ? ' · los huecos son los ' + de + ' de 1900' : '') + '</p></div>';
+    };
+    var html = "", epActual = null;
+    H.forEach(function(h, k){
+      if (h.epoca && h.epoca !== epActual && EPO[h.epoca]) {
+        epActual = h.epoca; var E1 = EPO[h.epoca];
+        html += '<li class="sep" id="ep-' + E1.e.id + '"><span class="mono">' + romano[E1.i] + ' · Época</span><h4>' + esc(E1.e.t) + '</h4><p>' + esc(E1.e.frase) + '</p></li>';
+      }
+      var largo = h.texto && h.texto.length > 230;
+      html += '<li class="hito' + (/^\d+ vecinos$/.test(h.titulo) ? ' cifra' : '') + '" data-k="' + k + '" data-marca="' + esc(marca(h)) + '" data-epoca="' + esc(h.epoca || "") + '">'
+        + '<span class="mono">' + esc(h.cuando) + '</span><h3>' + esc(h.titulo) + '</h3>'
+        + (h.cita ? '<blockquote class="cita-h">«' + esc(h.cita.t) + '»<cite>' + esc(h.cita.de) + '</cite></blockquote>' : '')
+        + (h.imagen ? '<figure class="img-h"><button type="button" data-src="' + esc(h.imagen.src) + '" data-pie="' + esc(h.imagen.pie) + '" aria-label="Ampliar imagen"><img src="' + esc(h.imagen.src) + '" alt="" loading="lazy"></button><figcaption class="mono">' + esc(h.imagen.pie) + '</figcaption></figure>' : '')
+        + gente(h, k)
+        + (h.texto ? '<p class="txt-h' + (largo ? ' corto' : '') + '">' + esc(h.texto) + '</p>' + (largo ? '<button type="button" class="mas-h">Leer más</button>' : '') : '')
+        + (h.inscripciones ? '<div class="mosaico">' + h.inscripciones.map(function(x){ return '<button type="button" class="tesela"><span class="lat">' + esc(x.latin) + '</span><span class="tr">«' + esc(x.trad) + '»</span><span class="pista">Toca para traducir</span></button>'; }).join("") + '</div>' : '')
+        + (h.lista ? '<details class="nombres-h mono"><summary>Ver los ' + h.lista.length + ' nombres</summary><ol class="lista-h">' + h.lista.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join("") + '</ol></details>' : '')
+        + (h.lugar ? '<button type="button" class="ver-lugar" data-k="' + k + '"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.7 5-8.5A5 5 0 0 0 3 6.5C3 10.3 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>' + (h.lugar.alrededor ? 'Ver en Alrededores' : 'Ver en el plano') + '</button>' : '')
         + (h.enlaces ? '<div class="enl mono">' + h.enlaces.map(function(l){ return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.t) + ' ↗</a>'; }).join("") + '</div>' : '') + '</li>';
-    }).join("");
+    });
+    $("h-hitos").innerHTML = '<div class="prog" id="h-prog"></div>' + html;
+    $("h-epocas").innerHTML = (Hh.epocas || []).map(function(e){ return '<button type="button" data-e="' + e.id + '">' + esc(e.t) + '</button>'; }).join("");
+
+    // interacciones de la línea
+    $("h-hitos").addEventListener("click", function(ev){
+      var t = ev.target;
+      var mas = t.closest(".mas-h"); if (mas) { var pt = mas.previousElementSibling; pt.classList.toggle("corto"); mas.textContent = pt.classList.contains("corto") ? "Leer más" : "Leer menos"; return; }
+      var tes = t.closest(".tesela"); if (tes) { tes.classList.toggle("on"); return; }
+      var casa = t.closest(".casa-g");
+      if (casa) {
+        var cont = casa.closest(".gente"), h = H[+cont.getAttribute("data-k")], i = +casa.getAttribute("data-i"), nombres = h.lista || [];
+        [].forEach.call(cont.querySelectorAll(".casa-g"), function(c){ c.classList.toggle("on", c === casa); });
+        if (nombres[i]) cont.querySelector(".pie-g").innerHTML = 'Casa ' + dos(i + 1) + ' · <b>' + esc(nombres[i]) + '</b>';
+        return;
+      }
+      var img = t.closest(".img-h button");
+      if (img) { var v = $("visor"); v.querySelector("img").src = img.getAttribute("data-src"); v.querySelector("p").textContent = img.getAttribute("data-pie"); v.classList.add("on"); return; }
+      var lug = t.closest(".ver-lugar"); if (lug) verLugar(H[+lug.getAttribute("data-k")].lugar);
+    });
+    $("visor").addEventListener("click", function(){ this.classList.remove("on"); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") $("visor").classList.remove("on"); });
+    $("h-epocas").addEventListener("click", function(ev){
+      var b = ev.target.closest("button"); if (!b) return;
+      var el = $("ep-" + b.getAttribute("data-e")); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    function verLugar(l){
+      if (l.alrededor) {
+        var fig = $("h-alrededor"); fig.scrollIntoView({ behavior: "smooth", block: "center" });
+        var sim = fig.querySelector('[data-t="' + l.alrededor + '"]');
+        if (sim) { sim.classList.remove("destaca"); void sim.getBBox(); sim.classList.add("destaca"); }
+        return;
+      }
+      if (l.edificio && MAPA_G) {
+        var e = EDIF[l.edificio]; if (!e) return;
+        $("plano").scrollIntoView({ behavior: "smooth", block: "start" });
+        MAPA_G.enfocar(e.c[0], e.c[1], 80);
+        var svgG = MAPA_G.svg;
+        [].forEach.call(svgG.querySelectorAll(".elegido"), function(x){ x.classList.remove("elegido"); });
+        var pth = svgG.querySelector('path[data-e="' + l.edificio + '"]'); if (pth) pth.classList.add("elegido");
+        var caja = $("g-tarjeta");
+        caja.innerHTML = '<button type="button" class="tj-x" aria-label="Cerrar">×</button>' + (CASAS_PLANO[l.edificio] ? tarjetaCasa(l.edificio) : tarjetaEdificio(l.edificio)).replace('<span class="mono">Edificio</span>', '<span class="mono">' + esc(l.nombre || "Edificio") + '</span>');
+        caja.className = "tarjeta on";
+        caja.querySelector(".tj-x").onclick = function(){ caja.className = "tarjeta"; if (pth) pth.classList.remove("elegido"); };
+      }
+    }
+
+    // año fijo arriba, progreso de la línea y aparición de cada momento
+    var items = [].slice.call($("h-hitos").querySelectorAll("li.hito")), anoEl = $("h-ano"), epoEl = $("h-epo"), prog = $("h-prog"), ultimo = null;
+    var ponerAno = function(li){
+      if (!li || li === ultimo) return; ultimo = li;
+      items.forEach(function(x){ x.classList.toggle("actual", x === li); });
+      anoEl.classList.add("cambia");
+      setTimeout(function(){ anoEl.textContent = li.getAttribute("data-marca"); anoEl.classList.remove("cambia"); }, 180);
+      var ep = EPO[li.getAttribute("data-epoca")]; epoEl.textContent = ep ? ep.e.t : "";
+      [].forEach.call($("h-epocas").children, function(b){ b.classList.toggle("on", ep && b.getAttribute("data-e") === ep.e.id); });
+    };
+    if (items.length) { anoEl.textContent = items[0].getAttribute("data-marca"); var e0 = EPO[items[0].getAttribute("data-epoca")]; epoEl.textContent = e0 ? e0.e.t : ""; }
+    var alScroll = function(){
+      var ol = $("h-hitos").getBoundingClientRect(), linea = innerHeight * 0.42;
+      prog.style.height = Math.max(0, Math.min(ol.height, linea - ol.top)) + "px";
+      var act = null;
+      for (var i = 0; i < items.length; i++) { if (items[i].getBoundingClientRect().top < linea) act = items[i]; else break; }
+      ponerAno(act || items[0]);
+    };
+    window.addEventListener("scroll", alScroll, { passive: true }); alScroll();
+    if ("IntersectionObserver" in window) {
+      var ioH = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("vis"); ioH.unobserve(en.target); } }); }, { threshold: 0.12 });
+      items.forEach(function(li){ ioH.observe(li); });
+    } else items.forEach(function(li){ li.classList.add("vis"); });
+
     // alrededores: cada paraje en su sitio real, con anillos de 1, 2 y 3 km
     if (Hh.alrededores && Hh.centro) {
       var Wm = 340, Hm = 340, cxm = Wm / 2, cym = Hm / 2, R = 155, kmR = 3.1;
@@ -906,7 +1086,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
       Hh.alrededores.forEach(function(a){
         var q = pos(a), izq = a.lado === "izq" || q[0] > Wm - 90, x = q[0] + (izq ? -8 : 8);
         var fuerte = a.tipo === "torre" || a.tipo === "ermita" || a.tipo === "ruina";
-        m += simbolo(a.tipo, q[0], q[1]);
+        m += simbolo(a.tipo, q[0], q[1]).replace(/^<(\w+) /, '<$1 data-t="' + esc(a.t) + '" ');
         m += '<text class="' + (fuerte ? 'hito-t' : 'par-t') + '" x="' + x + '" y="' + (q[1] + 4) + '"' + (izq ? ' text-anchor="end"' : '') + '>' + esc(a.t) + '</text>';
         if (a.nota) m += '<text class="hito-n" x="' + x + '" y="' + (q[1] + 16) + '"' + (izq ? ' text-anchor="end"' : '') + '>' + esc(a.nota) + '</text>';
       });

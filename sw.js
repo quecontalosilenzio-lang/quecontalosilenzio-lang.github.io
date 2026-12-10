@@ -1,6 +1,6 @@
 // Guarda la web en el móvil la primera vez que se abre, para que el recorrido funcione sin cobertura.
 // Generado por herramientas/publicar.py; no editar a mano.
-const VERSION = "lsqc-f780b22c97";
+const VERSION = "lsqc-ffe26f7236";
 const ARCHIVOS = [
   "./",
   "index.html",
@@ -22,6 +22,8 @@ const ARCHIVOS = [
   "fotos/a14.jpg",
   "fotos/a15.jpg",
   "fotos/aereo.jpg",
+  "fotos/h-macedonio-1919.jpg",
+  "fotos/h-madoz.jpg",
   "fotos/portada.jpg",
   "01/",
   "02/",
