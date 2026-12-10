@@ -54,10 +54,10 @@ a{color:inherit;text-decoration:none}
 .casa{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--carmin);border:1px solid currentColor;border-radius:2px;padding:3px 7px 2px;line-height:1.3;vertical-align:middle;white-space:nowrap}
 
 /* ============ VISTA GENERAL ============ */
-.portada{padding-top:56px}
+.portada{padding-top:34px}
 .antet{color:var(--gris);display:flex;gap:10px;align-items:center}
 .antet::before{content:"";width:28px;height:1px;background:var(--carmin)}
-h1{font-weight:300;font-size:clamp(64px,19vw,132px);line-height:.84;letter-spacing:-.025em;margin:26px 0 0}
+h1{font-weight:300;font-size:clamp(54px,16vw,120px);line-height:.84;letter-spacing:-.025em;margin:20px 0 0}
 h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .foto{margin:44px 0 0}
 .foto img{display:block;width:100%;height:auto;filter:sepia(.18) contrast(1.02);mix-blend-mode:multiply}
@@ -92,6 +92,18 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .m-ayuda{display:none;color:var(--gris);margin-top:8px;font-size:9px}
 @media (pointer:coarse){.m-ayuda{display:block}}
 .mapa:not(.cerca) .casa-txt{display:none}
+.pin{display:none}
+.mapa.cerca .pin{display:inline}
+.mapa.cerca .pt .d,.mapa.cerca .pt>text{display:none}
+.pin .marco-p{fill:#f6f2ea;stroke:var(--tinta);stroke-width:.3}
+.pin .pico{fill:var(--tinta)}
+.pin .et{fill:var(--tinta)}
+.pin text{font-family:var(--mono);font-weight:500;fill:var(--piedra);font-size:2.6px;dominant-baseline:central;text-anchor:middle}
+.pt.activo .pin .marco-p{stroke:var(--carmin);stroke-width:.7}
+.pt.activo .pin .et,.pt.activo .pin .pico{fill:var(--carmin)}
+.pt.sig .pin .marco-p{stroke:var(--carmin);stroke-dasharray:1 .7}
+.pt.apagado .pin image{opacity:.55}
+.pt.sig .pin text{fill:var(--piedra)}
 .barra-m{display:flex;justify-content:space-between;align-items:stretch;gap:10px;margin-bottom:10px}
 .mandos{display:flex;border:1px solid var(--tinta);background:var(--piedra)}
 .mandos button{width:38px;height:36px;border:0;background:none;font:400 20px/1 var(--mono);color:var(--tinta);cursor:pointer}
@@ -135,16 +147,25 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .fuente{color:var(--gris);margin-top:8px;font-size:9px}
 
 /* delante de una lona: el QR general está en varios puntos, así que se elige la foto */
-.delante{margin-top:56px}
+.delante{margin-top:40px}
 .delante-tit{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--tinta);padding-top:10px}
 .delante-tit h2{font-weight:300;font-style:italic;font-size:clamp(28px,7.4vw,38px);line-height:1.05;margin:14px 0 6px}
 .delante .intro{margin:0 0 18px}
-.miniaturas{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.miniaturas{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 12px}
 .miniaturas a{display:block;position:relative;background:#f6f2ea;padding:3px;box-shadow:0 1px 0 #00000014}
 .miniaturas img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:sepia(.15) contrast(1.02)}
-.miniaturas span{position:absolute;left:3px;bottom:3px;background:var(--tinta);color:var(--piedra);font:500 9px/1 var(--mono);letter-spacing:.06em;padding:3px 4px 2px}
-.miniaturas a.cerca-on{outline:2px solid var(--carmin);outline-offset:1px}
-.miniaturas a.cerca-on span{background:var(--carmin)}
+.miniaturas .mn{position:absolute;left:3px;top:3px;background:var(--tinta);color:var(--piedra);font:500 9.5px/1 var(--mono);letter-spacing:.06em;padding:4px 5px 3px}
+.miniaturas .ml{display:block;font-size:15px;line-height:1.15;font-style:italic;color:var(--tinta2);padding:7px 1px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.miniaturas a{background:none;padding:0;box-shadow:none}
+.miniaturas .mf{display:block;position:relative;background:#f6f2ea;padding:3px;box-shadow:0 1px 0 #00000014}
+.miniaturas a.visto .mf::after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;background:var(--piedra) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.5l3 3 6-7' fill='none' stroke='%23962033' stroke-width='1.8'/%3E%3C/svg%3E")}
+.miniaturas a.visto img{opacity:.72}
+.progreso{display:flex;align-items:center;gap:12px;color:var(--gris);margin:0 0 20px}
+.progreso .tramos{display:flex;gap:3px;flex:1}
+.progreso .tramos i{flex:1;height:3px;background:var(--linea)}
+.progreso .tramos i.si{background:var(--carmin)}
+.miniaturas a.cerca-on .mf{outline:2px solid var(--carmin);outline-offset:1px}
+.miniaturas a.cerca-on .mn{background:var(--carmin)}
 .cercana{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
 .cercana .m-yo{flex:none}
 .cercana p{color:var(--tinta2);font-size:18px;line-height:1.3;font-style:italic;min-width:0}
@@ -215,9 +236,22 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 #f-plano{border:1px solid var(--linea)}
 .siguiente{display:block;margin-top:64px;border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta);padding:20px 0 24px;position:relative}
 .siguiente .mono{color:var(--gris)}
-.siguiente strong{display:block;font-weight:300;font-style:italic;font-size:clamp(34px,9vw,48px);line-height:1.05;margin-top:8px;padding-right:44px}
+.siguiente strong{display:block;font-weight:300;font-style:italic;font-size:clamp(30px,8vw,44px);line-height:1.05;margin-top:8px;padding-right:44px}
+.sig-c{display:flex;align-items:center;gap:16px;margin-top:14px;padding-right:40px}
+.sig-c img{width:84px;height:84px;object-fit:cover;flex:none;background:#f6f2ea;padding:3px;box-shadow:0 1px 0 #00000014;filter:sepia(.12)}
+.sig-c strong{margin-top:0;padding-right:0}
+.sig-c em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--carmin);margin-top:8px}
 .siguiente .fl{position:absolute;right:0;bottom:24px;font-family:var(--mono);font-size:24px;color:var(--carmin);transition:transform .3s}
 .siguiente:hover .fl{transform:translateX(6px)}
+/* barra fija abajo: siempre a mano con el pulgar */
+body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:var(--tinta);color:var(--piedra);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -10px 30px -18px #000a}
+.barra a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:60px;color:#bdb3a4;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;position:relative}
+.barra a+a{border-left:1px solid #ffffff14}
+.barra svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
+.barra a.on{color:var(--piedra)}
+.barra a.on::before{content:"";position:absolute;top:0;left:28%;right:28%;height:2px;background:var(--carmin)}
+@media(min-width:760px){.barra{left:50%;right:auto;transform:translateX(-50%);width:520px}}
 .pie-f{display:flex;justify-content:space-between;gap:16px;padding:22px 0 64px;color:var(--tinta2)}
 .pie-f a:hover{color:var(--carmin)}
 </style>
@@ -231,22 +265,24 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
     <div class="antet mono sube">Proyecto de memoria</div>
     <h1 class="sube d1">Lo silenzio<i>que conta</i></h1>
   </div>
-  <figure class="foto sube d2">
-    <img src="fotos/portada.jpg" alt="Cinco vecinas de Coscojuela apoyadas en un muro de piedra" width="1100" height="694">
-    <figcaption class="mono"><span>Archivo histórico del pueblo</span><span>Foto: Antonio Buil</span></figcaption>
-  </figure>
   <div class="ancho">
-    <section class="delante sube d3" id="delante">
-      <div class="delante-tit mono"><span>Estás en el recorrido</span><a href="#plano" style="color:var(--gris)">Ver el plano ↓</a></div>
+    <section class="delante sube d2" id="delante">
+      <div class="delante-tit mono"><span>Estás en el recorrido</span><span id="g-cuenta"></span></div>
       <h2>¿Qué foto tienes delante?</h2>
       <p class="intro">Tócala y verás quién aparece, dónde se hizo y su historia.</p>
+      <div class="progreso mono" id="g-progreso"></div>
       <ol class="miniaturas" id="g-mini"></ol>
       <div class="cercana"><button type="button" class="m-yo mono" id="g-cerca-b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>La más cercana</button><p id="g-cerca"></p></div>
     </section>
-
+  </div>
+  <figure class="foto" id="proyecto" style="margin-top:84px">
+    <img src="fotos/portada.jpg" alt="Cinco vecinas de Coscojuela apoyadas en un muro de piedra" width="1100" height="694" loading="lazy">
+    <figcaption class="mono"><span>Archivo histórico del pueblo</span><span>Foto: Antonio Buil</span></figcaption>
+  </figure>
+  <div class="ancho">
     <p class="pregunta" id="g-pregunta"></p>
 
-    <section class="capitulo" id="proyecto">
+    <section class="capitulo">
       <div class="cap-tit"><span class="mono n">I</span><span class="mono">El proyecto</span><h2>Cuatro calles</h2></div>
       <div class="texto" id="g-texto"></div>
       <p class="firma mono" id="g-creditos"></p>
@@ -260,13 +296,8 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
       <p class="fuente mono">Toca una lona o una casa con nombre · Edificios: Dirección General del Catastro</p>
     </section>
 
-    <section class="capitulo" id="lonas">
-      <div class="cap-tit"><span class="mono n">III</span><span class="mono">Las lonas</span><h2 id="g-cuenta"></h2></div>
-      <ol class="indice" id="g-indice"></ol>
-    </section>
-
     <section class="capitulo" id="casas">
-      <div class="cap-tit"><span class="mono n">IV</span><span class="mono">La gente</span><h2>Las casas</h2></div>
+      <div class="cap-tit"><span class="mono n">III</span><span class="mono">La gente</span><h2>Las casas</h2></div>
       <p class="intro">En el pueblo a cada persona se la conocía por su casa. Aquí están todas las que aparecen en las lonas, y en cuáles salen.</p>
       <div class="casas" id="g-casas"></div>
     </section>
@@ -311,9 +342,15 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
     </section>
 
     <a class="siguiente" id="f-sig"></a>
-    <div class="pie-f mono"><a id="f-ant"></a><a href="./#lonas">Todas las lonas</a></div>
+    <div class="pie-f mono"><a id="f-ant"></a><a href="./#delante">Todas las fotos</a></div>
   </div>
 </main>
+
+<nav class="barra" aria-label="Secciones">
+  <a href="./#delante" data-s="delante"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6"/><rect x="11.5" y="2.5" width="6" height="6"/><rect x="2.5" y="11.5" width="6" height="6"/><rect x="11.5" y="11.5" width="6" height="6"/></svg>Fotos</a>
+  <a href="./#plano" data-s="plano"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 4.5l5-2 5 2 5-2v13l-5 2-5-2-5 2z"/><path d="M7.5 2.5v13M12.5 4.5v13"/></svg>Plano</a>
+  <a href="./#proyecto" data-s="proyecto"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14M3 8.5h14M3 12.5h14M3 16.5h8"/></svg>Proyecto</a>
+</nav>
 
 <script>window.LONA = 11;</script>
 <script src="datos.js"></script>
@@ -346,6 +383,8 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
     if (c.length > 3) return c.slice(0, 3).join(", ") + " y " + (c.length - 3) + " más";
     return c.length === 1 ? c[0] : c.slice(0, -1).join(", ") + " y " + c[c.length - 1];
   }
+  var VISTAS = (function(){ try { return JSON.parse(localStorage.getItem("lsqc-vistas")) || []; } catch(e){ return []; } })();
+  function marcarVista(n){ if (VISTAS.indexOf(n) < 0) { VISTAS.push(n); try { localStorage.setItem("lsqc-vistas", JSON.stringify(VISTAS)); } catch(e){} } }
   function titulo(f, i){ return f.hecha || f.lona || ("Lona " + dos(i+1)); }
 
   // ---------- plano real (Catastro) ----------
@@ -360,7 +399,7 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
     return [Math.min(Math.max(P[0] - w/2, 0), PL.ancho - w), Math.min(Math.max(P[1] - h/2, 0), PL.alto - h), w, h];
   }
   function plano(activo){
-    var W = PL.ancho, H = PL.alto, z = activo ? 0.5 : 1, vb = vbInicial(activo);
+    var W = PL.ancho, H = PL.alto, z = activo ? 0.5 : 1, vb = vbInicial(activo), arriba = [];
     var s = '<svg viewBox="' + vb.join(" ") + '" role="img" aria-label="Plano de Coscojuela de Fantova con las lonas y el recorrido">';
     s += '<g class="edif">' + PL.edificios.map(function(e){
       return '<path d="' + e.d + '" data-e="' + e.n + '"' + (CASAS_PLANO[e.n] ? ' class="con-casa"' : '') + '/>';
@@ -394,8 +433,12 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
       s += '<a href="' + url(n) + '" class="pt' + cls + '" data-n="' + n + '" aria-label="Lona ' + n + '">'
         + '<circle class="halo" cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" stroke-width="' + 0.6*z + '"/>'
         + '<circle class="d" cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" stroke-width="' + 0.9*z + '"/>'
-        + '<text x="' + p[0] + '" y="' + p[1] + '" font-size="' + 4.4*z + '">' + n + '</text></a>';
+        + '<text x="' + p[0] + '" y="' + p[1] + '" font-size="' + 4.4*z + '">' + n + '</text>'
+        + '<g class="pin" data-x="' + p[0] + '" data-y="' + p[1] + '"><path class="pico" d="M-1.3 -2.6L0 0L1.3 -2.6z"/><rect class="marco-p" x="-5.5" y="-13.6" width="11" height="11"/>'
+        + '<image href="' + esc(F[i].img) + '" x="-4.9" y="-13" width="9.8" height="9.8" preserveAspectRatio="xMidYMid slice"/>'
+        + '<rect class="et" x="-5.5" y="-13.6" width="' + (n < 10 ? 3.6 : 4.8) + '" height="3.6"/><text x="' + (n < 10 ? -3.7 : -3.1) + '" y="-11.8">' + n + '</text></g></a>';
     });
+    if (activo) s = s.replace(/(<a href="[^"]*" class="pt (?:activo|sig)"[\s\S]*?<\/a>)/g, function(m){ arriba.push(m); return ""; }) + arriba.join("");
     if (activo) {
       var q = PL.puntos[activo-1], tw = 24, th = 6, tx = q[0] + 5 + tw > W ? q[0] - 5 - tw : q[0] + 5;
       s += '<g class="aqui"><rect x="' + tx + '" y="' + (q[1] - th/2) + '" width="' + tw + '" height="' + th + '"/><text x="' + (tx + tw/2) + '" y="' + q[1] + '" font-size="2.5">ESTÁS AQUÍ</text></g>';
@@ -416,7 +459,9 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
       vb[2] = Math.min(Math.max(vb[2], MINW), MAXW); vb[3] = vb[2] * base[3] / base[2];
       vb[0] = Math.min(Math.max(vb[0], -10), PL.ancho + 10 - vb[2]); vb[1] = Math.min(Math.max(vb[1], -10), PL.alto + 10 - vb[3]);
       svg.setAttribute("viewBox", vb.join(" "));
-      caja.classList.toggle("cerca", vb[2] < 140);   // los nombres de casa solo se leen al acercarse
+      caja.classList.toggle("cerca", vb[2] < 140);   // al acercarse: nombres de casa y fotos en vez de números
+      var k = vb[2] / 100;   // los pines con foto mantienen su tamaño en pantalla
+      [].forEach.call(svg.querySelectorAll(".pin"), function(g){ g.setAttribute("transform", "translate(" + g.getAttribute("data-x") + " " + g.getAttribute("data-y") + ") scale(" + k + ")"); });
     }
     function zoom(f, cx, cy){
       if (cx == null) { cx = vb[0] + vb[2] / 2; cy = vb[1] + vb[3] / 2; }
@@ -552,16 +597,17 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
   $("g-insta").href = "https://www.instagram.com/" + E.instagram + "/";
   $("g-insta").textContent = "@" + E.instagram;
   $("g-cuenta").textContent = N + " fotografías";
+  if (VISTAS.length) {
+    var tr = ""; for (var k = 1; k <= N; k++) tr += '<i' + (VISTAS.indexOf(k) >= 0 ? ' class="si"' : '') + '></i>';
+    $("g-progreso").innerHTML = '<span>' + (VISTAS.length >= N ? "Has visto las " + N : "Has visto " + VISTAS.length + " de " + N) + '</span><span class="tramos">' + tr + '</span>';
+  } else $("g-progreso").style.display = "none";
   $("g-mini").innerHTML = F.map(function(f, i){
-    return '<li><a href="' + url(i+1) + '" data-n="' + (i+1) + '" aria-label="Lona ' + (i+1) + ': ' + esc(corto(f)) + '"><img src="' + esc(f.img) + '" alt="" loading="lazy"><span>' + dos(i+1) + '</span></a></li>';
+    var n = i + 1;
+    return '<li><a href="' + url(n) + '" data-n="' + n + '"' + (VISTAS.indexOf(n) >= 0 ? ' class="visto"' : '') + ' aria-label="Lona ' + n + ': ' + esc(corto(f)) + '"><span class="mf"><img src="' + esc(f.img) + '" alt="" loading="lazy"><span class="mn">' + dos(n) + '</span></span><span class="ml">' + esc(titulo(f, i)) + '</span></a></li>';
   }).join("");
   $("g-cerca-b").onclick = function(){ localizar(); };
   montarMapa($("g-plano"), 0, tocarGeneral);
   $("g-recorrido").textContent = "Recorrido · " + PL.metros + " m · unos " + minutos(PL.metros) + " minutos";
-  $("g-indice").innerHTML = F.map(function(f, i){
-    return '<li><a href="' + url(i+1) + '"><span class="mono num">' + dos(i+1) + '</span><strong>' + esc(titulo(f, i)) + '</strong><span class="fl">→</span><em>' + esc(corto(f)) + '</em></a></li>';
-  }).join("");
-
   // índice de casas
   (function(){
     var casas = {}, otras = {}, vistos = {};
@@ -635,7 +681,13 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
     $("f-nota").textContent = f.revisar && E.borrador ? "Datos pendientes de confirmar" : "";
 
     montarMapa($("f-plano"), n, null);
-    if (n < N) { $("f-sig").href = url(n+1); $("f-sig").innerHTML = '<span class="mono">Siguiente lona · ' + dos(n+1) + ' · a ' + PL.tramos[n].metros + ' m</span><strong>' + esc(F[n].lona || titulo(F[n], n)) + '</strong><span class="fl">→</span>'; }
+    marcarVista(n);
+    if (n < N) {
+      var a = PL.puntos[n-1], b = PL.puntos[n], rumbo = (Math.atan2(b[0] - a[0], a[1] - b[1]) * 180 / Math.PI + 360) % 360;
+      var hacia = ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"][Math.round(rumbo / 45) % 8];
+      $("f-sig").href = url(n+1);
+      $("f-sig").innerHTML = '<span class="mono">Siguiente lona · ' + dos(n+1) + '</span><div class="sig-c"><img src="' + esc(F[n].img) + '" alt=""><div><strong>' + esc(F[n].lona || titulo(F[n], n)) + '</strong><em>A ' + PL.tramos[n].metros + ' m · hacia el ' + hacia + '</em></div></div><span class="fl">→</span>';
+    }
     else { $("f-sig").href = url(0); $("f-sig").innerHTML = '<span class="mono">Fin del recorrido</span><strong>Volver al proyecto</strong><span class="fl">→</span>'; }
     $("f-ant").textContent = n > 1 ? "← Lona " + dos(n-1) : "";
     $("f-ant").href = url(n > 1 ? n-1 : 0);
@@ -656,6 +708,16 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
     if (el) setTimeout(function(){ el.scrollIntoView(); }, 0);
   }
   window.addEventListener("hashchange", ruta); ruta();
+
+  // barra inferior: marca la sección que se está viendo
+  var enlacesBarra = [].slice.call(document.querySelectorAll(".barra a"));
+  function marcarBarra(){
+    var on = "";
+    if (!actual) ["delante", "proyecto", "plano"].forEach(function(id){ var el = $(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.45) on = id; });
+    if (!actual && !on) on = "delante";
+    enlacesBarra.forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-s") === on); });
+  }
+  window.addEventListener("scroll", marcarBarra, { passive: true }); marcarBarra();
 
   // guarda la web en el móvil para que el recorrido funcione sin cobertura
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
