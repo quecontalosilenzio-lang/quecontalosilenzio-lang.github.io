@@ -88,7 +88,9 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .yo-d{fill:#2c6db0;stroke:#fff;stroke-width:1}
 .mapa{position:relative}
 .mapa .lienzo{overflow:hidden}
-.mapa svg{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.mapa svg{touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
+.m-ayuda{display:none;color:var(--gris);margin-top:8px;font-size:9px}
+@media (pointer:coarse){.m-ayuda{display:block}}
 .mapa:not(.cerca) .casa-txt{display:none}
 .barra-m{display:flex;justify-content:space-between;align-items:stretch;gap:10px;margin-bottom:10px}
 .mandos{display:flex;border:1px solid var(--tinta);background:var(--piedra)}
@@ -132,6 +134,21 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%}
 .fuente{color:var(--gris);margin-top:8px;font-size:9px}
 
+/* delante de una lona: el QR general está en varios puntos, así que se elige la foto */
+.delante{margin-top:56px}
+.delante-tit{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--tinta);padding-top:10px}
+.delante-tit h2{font-weight:300;font-style:italic;font-size:clamp(28px,7.4vw,38px);line-height:1.05;margin:14px 0 6px}
+.delante .intro{margin:0 0 18px}
+.miniaturas{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.miniaturas a{display:block;position:relative;background:#f6f2ea;padding:3px;box-shadow:0 1px 0 #00000014}
+.miniaturas img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:sepia(.15) contrast(1.02)}
+.miniaturas span{position:absolute;left:3px;bottom:3px;background:var(--tinta);color:var(--piedra);font:500 9px/1 var(--mono);letter-spacing:.06em;padding:3px 4px 2px}
+.miniaturas a.cerca-on{outline:2px solid var(--carmin);outline-offset:1px}
+.miniaturas a.cerca-on span{background:var(--carmin)}
+.cercana{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.cercana .m-yo{flex:none}
+.cercana p{color:var(--tinta2);font-size:18px;line-height:1.3;font-style:italic;min-width:0}
+.cercana p a{color:var(--carmin);border-bottom:1px solid currentColor;font-style:normal}
 .indice{list-style:none}
 .indice a{display:grid;grid-template-columns:42px 1fr 18px;align-items:baseline;gap:0 10px;padding:16px 0 15px;border-bottom:1px solid var(--linea);transition:padding .3s}
 .indice a:hover{padding-left:6px}
@@ -207,7 +224,7 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 </head>
 <body>
 
-<!-- ================= VISTA GENERAL (QR del panel) ================= -->
+<!-- ================= VISTA GENERAL (el único QR: panel del mapa y puntos del recorrido) ================= -->
 <main id="general" class="vista">
   <div class="cinta mono"><span>Lo silenzio que conta</span><span id="g-pueblo"></span></div>
   <div class="ancho portada">
@@ -219,7 +236,15 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
     <figcaption class="mono"><span>Archivo histórico del pueblo</span><span>Foto: Antonio Buil</span></figcaption>
   </figure>
   <div class="ancho">
-    <p class="pregunta sube d3" id="g-pregunta"></p>
+    <section class="delante sube d3" id="delante">
+      <div class="delante-tit mono"><span>Estás en el recorrido</span><a href="#plano" style="color:var(--gris)">Ver el plano ↓</a></div>
+      <h2>¿Qué foto tienes delante?</h2>
+      <p class="intro">Tócala y verás quién aparece, dónde se hizo y su historia.</p>
+      <ol class="miniaturas" id="g-mini"></ol>
+      <div class="cercana"><button type="button" class="m-yo mono" id="g-cerca-b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>La más cercana</button><p id="g-cerca"></p></div>
+    </section>
+
+    <p class="pregunta" id="g-pregunta"></p>
 
     <section class="capitulo" id="proyecto">
       <div class="cap-tit"><span class="mono n">I</span><span class="mono">El proyecto</span><h2>Cuatro calles</h2></div>
@@ -257,7 +282,7 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
   </div>
 </main>
 
-<!-- ================= FICHA DE UNA LONA (QR de cada foto) ================= -->
+<!-- ================= FICHA DE UNA LONA (se abre desde la vista general) ================= -->
 <main id="ficha" class="vista">
   <div class="cinta mono"><a href="./">← Lo silenzio que conta</a><span id="f-pos"></span></div>
   <div class="ancho">
@@ -384,14 +409,13 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
   function montarMapa(caja, activo, alTocar){
     caja.innerHTML = '<div class="barra-m"><button type="button" class="m-yo mono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>Dónde estoy</button>'
       + '<div class="mandos"><button type="button" class="m-mas" aria-label="Acercar">+</button><button type="button" class="m-menos" aria-label="Alejar">−</button></div></div>'
-      + '<div class="lienzo">' + plano(activo) + '</div><p class="m-estado mono"></p>';
+      + '<div class="lienzo">' + plano(activo) + '</div><p class="m-estado mono"></p><p class="m-ayuda mono">Con dos dedos: ampliar y mover el plano</p>';
     var svg = caja.querySelector(".lienzo svg"), base = vbInicial(activo), vb = base.slice();
     var MAXW = activo ? 150 : PL.ancho, MINW = 28;
     function aplicar(){
       vb[2] = Math.min(Math.max(vb[2], MINW), MAXW); vb[3] = vb[2] * base[3] / base[2];
       vb[0] = Math.min(Math.max(vb[0], -10), PL.ancho + 10 - vb[2]); vb[1] = Math.min(Math.max(vb[1], -10), PL.alto + 10 - vb[3]);
       svg.setAttribute("viewBox", vb.join(" "));
-      svg.style.touchAction = vb[2] < base[2] * 0.98 ? "none" : "pan-y";
       caja.classList.toggle("cerca", vb[2] < 140);   // los nombres de casa solo se leen al acercarse
     }
     function zoom(f, cx, cy){
@@ -402,25 +426,33 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
     function aSvg(px, py){ var r = svg.getBoundingClientRect(); return [vb[0] + (px - r.left) / r.width * vb[2], vb[1] + (py - r.top) / r.height * vb[3]]; }
     caja.querySelector(".m-mas").onclick = function(){ zoom(1.6); };
     caja.querySelector(".m-menos").onclick = function(){ zoom(1 / 1.6); };
-    // gestos
-    var dedos = {}, movido = false, pinza = null;
-    svg.addEventListener("pointerdown", function(e){ dedos[e.pointerId] = [e.clientX, e.clientY]; movido = false; pinza = null; });
-    svg.addEventListener("pointermove", function(e){
-      if (!dedos[e.pointerId]) return;
-      var ids = Object.keys(dedos), antes = dedos[e.pointerId];
-      dedos[e.pointerId] = [e.clientX, e.clientY];
-      if (ids.length === 2) {
-        var a = dedos[ids[0]], b = dedos[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]), c = aSvg((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
-        if (pinza) zoom(d / pinza, c[0], c[1]);
-        pinza = d; movido = true;
-      } else if (ids.length === 1 && vb[2] < base[2] * 0.98) {
-        var r = svg.getBoundingClientRect(), dx = e.clientX - antes[0], dy = e.clientY - antes[1];
-        if (Math.abs(dx) + Math.abs(dy) > 2) movido = true;
-        vb[0] -= dx / r.width * vb[2]; vb[1] -= dy / r.height * vb[3]; aplicar();
-      }
+    // gestos: con un dedo se desplaza la página, nunca el plano (así no «se va hacia un lado»);
+    // con dos dedos se amplía y se mueve; con ratón se arrastra
+    var movido = false, pinza = null, raton = null;
+    var medio = function(t){ return [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2]; };
+    var dist = function(t){ return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); };
+    svg.addEventListener("touchstart", function(e){
+      movido = false;
+      if (e.touches.length === 2) { pinza = { d: dist(e.touches), m: medio(e.touches) }; if (e.cancelable) e.preventDefault(); }
+    }, { passive: false });
+    svg.addEventListener("touchmove", function(e){
+      if (e.touches.length !== 2 || !pinza) return;
+      if (e.cancelable) e.preventDefault();
+      var d = dist(e.touches), m = medio(e.touches), r = svg.getBoundingClientRect();
+      vb[0] -= (m[0] - pinza.m[0]) / r.width * vb[2]; vb[1] -= (m[1] - pinza.m[1]) / r.height * vb[3]; aplicar();
+      var c = aSvg(m[0], m[1]); zoom(d / pinza.d, c[0], c[1]);
+      pinza = { d: d, m: m }; movido = true;
+    }, { passive: false });
+    svg.addEventListener("touchend", function(e){ if (e.touches.length < 2) pinza = null; });
+    svg.addEventListener("pointerdown", function(e){ if (e.pointerType === "mouse") { raton = [e.clientX, e.clientY]; movido = false; } });
+    window.addEventListener("pointermove", function(e){
+      if (!raton || e.pointerType !== "mouse") return;
+      var r = svg.getBoundingClientRect(), dx = e.clientX - raton[0], dy = e.clientY - raton[1];
+      raton = [e.clientX, e.clientY];
+      if (Math.abs(dx) + Math.abs(dy) > 1) movido = true;
+      vb[0] -= dx / r.width * vb[2]; vb[1] -= dy / r.height * vb[3]; aplicar();
     });
-    var soltar = function(e){ delete dedos[e.pointerId]; if (Object.keys(dedos).length < 2) pinza = null; };
-    svg.addEventListener("pointerup", soltar); svg.addEventListener("pointercancel", soltar);
+    window.addEventListener("pointerup", function(){ raton = null; });
     svg.addEventListener("click", function(e){
       if (movido) { e.preventDefault(); e.stopPropagation(); movido = false; return; }
       if (alTocar) alTocar(e, svg);
@@ -447,22 +479,41 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
     estado.textContent = yo.precision > 30 ? "Posición aproximada (±" + Math.round(yo.precision) + " m)" : "";
     g.innerHTML = '<circle class="yo-p" cx="' + yo.x + '" cy="' + yo.y + '" r="' + Math.min(yo.precision, 60) + '"/><circle class="yo-d" cx="' + yo.x + '" cy="' + yo.y + '" r="2.6"/>';
   }
+  function cercana(){
+    if (!yo || yo.error) return null;
+    var mejor = null;
+    PL.puntos.forEach(function(p, i){ var d = Math.hypot(p[0] - yo.x, p[1] - yo.y); if (!mejor || d < mejor.d) mejor = { n: i + 1, d: d }; });
+    return mejor;
+  }
+  function avisoCerca(){
+    var p = $("g-cerca"); if (!p) return;
+    $("g-cerca-b").classList.toggle("on", vigilando !== null);
+    [].forEach.call(document.querySelectorAll("#g-mini a"), function(a){ a.classList.remove("cerca-on"); });
+    if (vigilando === null && !(yo && yo.error)) { p.innerHTML = ""; return; }
+    if (!yo) { p.textContent = "Buscando tu posición…"; return; }
+    if (yo.error) { p.textContent = yo.error; return; }
+    var c = cercana();
+    if (c.d > 120) { p.textContent = "Estás lejos de las lonas: busca la foto en la lista"; return; }
+    var a = document.querySelector('#g-mini a[data-n="' + c.n + '"]'); if (a) a.classList.add("cerca-on");
+    p.innerHTML = 'Lona ' + dos(c.n) + ', a unos ' + Math.max(5, Math.round(c.d / 5) * 5) + ' m · <a href="' + url(c.n) + '">Ver su historia →</a>';
+  }
+  function pintarTodos(){ MAPAS.forEach(pintarYo); avisoCerca(); }
   function localizar(){
-    if (vigilando !== null) { navigator.geolocation.clearWatch(vigilando); vigilando = null; yo = null; MAPAS.forEach(pintarYo); MAPAS.forEach(function(m){ m.caja.querySelector(".m-estado").textContent = ""; }); return; }
-    if (!navigator.geolocation) { yo = { error: "Este móvil no permite ver la posición" }; MAPAS.forEach(pintarYo); return; }
+    if (vigilando !== null) { navigator.geolocation.clearWatch(vigilando); vigilando = null; yo = null; pintarTodos(); MAPAS.forEach(function(m){ m.caja.querySelector(".m-estado").textContent = ""; }); return; }
+    if (!navigator.geolocation) { yo = { error: "Este móvil no permite ver la posición" }; pintarTodos(); return; }
     var primera = true;
     MAPAS.forEach(function(m){ m.caja.querySelector(".m-estado").textContent = "Buscando tu posición…"; });
     vigilando = navigator.geolocation.watchPosition(function(p){
       var G = PL.geo;
       yo = { x: (p.coords.longitude - G.lon0) * G.mx, y: (G.lat0 - p.coords.latitude) * G.my, precision: p.coords.accuracy };
-      MAPAS.forEach(function(m){ pintarYo(m); if (primera) m.centrar(yo.x, yo.y); });
+      MAPAS.forEach(function(m){ pintarYo(m); if (primera) m.centrar(yo.x, yo.y); }); avisoCerca();
       primera = false;
     }, function(err){
       yo = { error: err.code === 1 ? "Sin permiso para ver tu posición: actívalo en el navegador" : "No se ha podido encontrar tu posición" };
       if (vigilando !== null) navigator.geolocation.clearWatch(vigilando); vigilando = null;
-      MAPAS.forEach(pintarYo);
+      pintarTodos();
     }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
-    MAPAS.forEach(pintarYo);
+    pintarTodos();
   }
 
   // Tarjeta del plano general: al tocar una lona o una casa con nombre
@@ -501,6 +552,10 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
   $("g-insta").href = "https://www.instagram.com/" + E.instagram + "/";
   $("g-insta").textContent = "@" + E.instagram;
   $("g-cuenta").textContent = N + " fotografías";
+  $("g-mini").innerHTML = F.map(function(f, i){
+    return '<li><a href="' + url(i+1) + '" data-n="' + (i+1) + '" aria-label="Lona ' + (i+1) + ': ' + esc(corto(f)) + '"><img src="' + esc(f.img) + '" alt="" loading="lazy"><span>' + dos(i+1) + '</span></a></li>';
+  }).join("");
+  $("g-cerca-b").onclick = function(){ localizar(); };
   montarMapa($("g-plano"), 0, tocarGeneral);
   $("g-recorrido").textContent = "Recorrido · " + PL.metros + " m · unos " + minutos(PL.metros) + " minutos";
   $("g-indice").innerHTML = F.map(function(f, i){
@@ -608,7 +663,10 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
   }
 
   var x0 = null, y0 = null;
-  $("ficha").addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  $("ficha").addEventListener("touchstart", function(e){
+    if (e.touches.length > 1 || e.target.closest(".mapa")) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+  }, {passive:true});
   $("ficha").addEventListener("touchend", function(e){
     if (x0 === null || !actual) return;
     var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
