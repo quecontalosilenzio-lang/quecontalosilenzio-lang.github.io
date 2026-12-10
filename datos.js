@@ -54,6 +54,9 @@ window.EXPO = {
       { cuando: "Siglos I-II", titulo: "Monte Cillas", texto: "Asentamiento romano ligado a una antigua vía que cruzaba el Pirineo. De esa época quedan restos de inscripciones." },
       { cuando: "Siglo IV", titulo: "Las lápidas de mosaico", texto: "En la necrópolis de Monte Cillas, junto a la ermita del Socorro, aparecieron lápidas paleocristianas hechas de mosaico. La de Macedonio lo representa como el Buen Pastor; la de Rufo, rezando con los brazos alzados. Hoy se conservan en el Museo de Huesca.",
         enlaces: [{ t: "Lápida de Macedonio", url: "https://artsandculture.google.com/asset/mosaic-of-macedonio/RAGhUyQ1eKhJrQ" }, { t: "Lápida de Rufo", url: "https://artsandculture.google.com/asset/rufo-s-tombstone-unknown/NQFGuP8D8BhWnw" }] },
+      { cuando: "23 de noviembre de 1495", titulo: "Dieciocho fuegos", texto: "El fogaje que manda hacer Fernando el Católico cuenta las casas de todo el Reino de Aragón. En «Coscoluela de Fantova», lugar de señorío de la sobrecullida de Barbastro, registra 18 fuegos: unos 90 habitantes, si se cuentan cinco por casa. El jurado es Domingo de Panno. Estos son los cabezas de cada casa, con la grafía del documento:",
+        lista: ["Pedro de Verbegal", "Guillem Despanyol", "Remon de la Penyella", "Domingo de Panno, menor", "Domingo Ferrando, menor", "Domingo Panno, mayor", "Johan de Paul", "Johan de Ballobriga", "Domingo Ferrando", "Guillem de Beruegal", "Johan de Bat", "Johan Nauarro", "Jayme Moras", "Marquo Palacio", "Andreu de Badel", "Bernat de Panno", "Mossen Martin, vicario", "Maria de Benedet"],
+        enlaces: [{ t: "Ficha en Sobrecullidas", url: "https://sobrecullidas.com/" }] },
       { cuando: "Siglo a siglo", titulo: "San Miguel Arcángel", texto: "La iglesia parroquial. Sus muros tapiados cuentan las muchas reformas que ha tenido a lo largo del tiempo." },
       { cuando: "Cada Pentecostés", titulo: "La ermita del Socorro", texto: "En el paraje de El Socorro, a unos 2 km al suroeste, rodeada de almendros. Hacia 1845 estaba destruida; hoy es el centro de las fiestas: el domingo de Pentecostés se sube en romería, hay misa y se come al aire libre con los vecinos de Hoz de Barbastro." },
       { cuando: "Cada 17 de enero", titulo: "La hoguera de San Antón", texto: "Se enciende la hoguera y se bendicen los animales, como en El Grado y Artasona." },
@@ -85,6 +88,7 @@ window.EXPO = {
     ],
     fuentes: [
       { t: "IAEST · Catálogo de pueblos y municipios de Aragón", url: "https://www.aragon.es/documents/20127/674325/CATALOGO_PUEBLOS.pdf/c4909c73-dd9c-c67e-869d-bb3c81513a92" },
+      { t: "Sobrecullidas · El fogaje del Reino de Aragón de 1495", url: "https://sobrecullidas.com/" },
       { t: "Madoz · Diccionario geográfico-estadístico-histórico, tomo VII (1847)", url: "https://archive.org/details/diccionariogeogr07mado" },
       { t: "Población 2010-2025 por localidad (INE, citypopulation.de)", url: "https://www.citypopulation.de/en/spain/localities/huesca/22115__el_grado" },
       { t: "Parajes: OpenStreetMap (nombres del IGN)", url: "https://www.openstreetmap.org/#map=14/42.1423/0.1600" },

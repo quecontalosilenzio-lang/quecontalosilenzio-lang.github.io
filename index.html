@@ -252,12 +252,15 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .cifras td,.cifras th{padding:5px 0;border-bottom:1px solid var(--linea);text-align:left;font-weight:400}
 .cifras td+td,.cifras th+th{text-align:right}
 .hitos{list-style:none;margin-top:56px;border-left:1px solid var(--tinta);padding-left:22px}
-.hitos li{position:relative;padding-bottom:30px}
-.hitos li::before{content:"";position:absolute;left:-26.5px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--piedra);border:1px solid var(--tinta)}
-.hitos li.cifra::before{background:var(--carmin);border-color:var(--carmin)}
+.hitos>li{position:relative;padding-bottom:30px}
+.hitos>li::before{content:"";position:absolute;left:-26.5px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--piedra);border:1px solid var(--tinta)}
+.hitos>li.cifra::before{background:var(--carmin);border-color:var(--carmin)}
 .hitos .mono{color:var(--carmin);display:block}
 .hitos h3{font-weight:300;font-style:italic;font-size:28px;line-height:1.08;margin:4px 0 6px}
 .hitos p{color:var(--tinta2);font-size:19px;line-height:1.45}
+.lista-h{list-style:none;columns:2;column-gap:18px;margin-top:12px;padding-top:10px;border-top:1px solid var(--linea);counter-reset:f}
+.lista-h li{font-size:16px;line-height:1.25;color:var(--tinta2);padding:3px 0 3px 24px;position:relative;break-inside:avoid;counter-increment:f}
+.lista-h li::before{content:counter(f, decimal-leading-zero);position:absolute;left:0;top:5px;font:500 9px/1 var(--mono);color:var(--carmin);letter-spacing:.04em}
 .hitos .enl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
 .hitos .enl a{color:var(--carmin);border-bottom:1px solid currentColor}
 .alrededor{margin:20px 0 44px}
@@ -882,6 +885,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     } else $("h-vecinos").style.display = "none";
     $("h-hitos").innerHTML = (Hh.hitos || []).map(function(h){
       return '<li' + (/^\d+ vecinos$/.test(h.titulo) ? ' class="cifra"' : '') + '><span class="mono">' + esc(h.cuando) + '</span><h3>' + esc(h.titulo) + '</h3><p>' + esc(h.texto) + '</p>'
+        + (h.lista ? '<ol class="lista-h">' + h.lista.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join("") + '</ol>' : '')
         + (h.enlaces ? '<div class="enl mono">' + h.enlaces.map(function(l){ return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.t) + ' ↗</a>'; }).join("") + '</div>' : '') + '</li>';
     }).join("");
     // alrededores: cada paraje en su sitio real, con anillos de 1, 2 y 3 km
