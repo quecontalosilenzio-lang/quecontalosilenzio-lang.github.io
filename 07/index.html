@@ -102,6 +102,32 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .ruta{fill:none;stroke:var(--carmin);stroke-linecap:round;stroke-linejoin:round}
 .ruta.tenue{opacity:.35}
 .ruta.sigue{stroke-dasharray:none}
+/* el hilo: los tramos ya recorridos se cosen */
+.hilo-base{fill:none;stroke:var(--carmin);stroke-opacity:.35;stroke-linecap:round;stroke-linejoin:round}
+.hilo{fill:none;stroke:var(--carmin);stroke-linecap:round;stroke-linejoin:round}
+.hilo.nuevo{animation:cose 2.4s cubic-bezier(.4,0,.2,1) both}
+@keyframes cose{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:0}}
+.hilo-base.nuevo{stroke-dasharray:var(--l);animation:cose 2.4s cubic-bezier(.4,0,.2,1) both}
+.leyenda i.hl{width:18px;height:0;border-radius:0;border-top:2px dashed var(--carmin)}
+/* aviso al conocer vecinos */
+.aviso{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:60;background:var(--tinta);color:var(--piedra);padding:12px 16px 11px;max-width:calc(100% - 32px);width:max-content;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;box-shadow:0 14px 30px -14px #000a}
+.aviso.on{opacity:1;transform:translate(-50%,0)}
+.aviso b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;letter-spacing:0;text-transform:none;line-height:1.15}
+.aviso span{display:block;color:#bdb3a4;margin-top:3px}
+/* progreso de la portada */
+.progreso .conocidos{display:block;flex-basis:100%;color:var(--tinta2)}
+.progreso{flex-wrap:wrap}
+.ver-huella{border:1px solid var(--carmin);background:none;color:var(--carmin);cursor:pointer;padding:7px 10px 6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
+/* la huella */
+.huella-o{position:fixed;inset:0;z-index:92;background:var(--piedra);display:none;flex-direction:column;align-items:center;overflow:auto;padding:16px var(--m) calc(24px + env(safe-area-inset-bottom))}
+.huella-o.on{display:flex}
+.huella-cab{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;color:var(--gris);border-bottom:1px solid var(--linea);padding-bottom:12px}
+.huella-cab button{border:0;background:none;color:var(--tinta2);font:300 30px/1 var(--serif);cursor:pointer;padding:0 4px}
+.huella-o canvas{display:block;width:100%;max-width:520px;height:auto;margin-top:16px;box-shadow:0 24px 50px -30px #3a2818aa}
+.huella-o p{max-width:520px;color:var(--tinta2);font-style:italic;font-size:18px;margin-top:14px;text-align:center}
+.huella-bot{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.huella-bot button{border:0;background:var(--tinta);color:var(--piedra);padding:14px 18px 13px;cursor:pointer;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+.huella-bot button.sec{background:none;color:var(--tinta);border:1px solid var(--tinta)}
 .pt.elegido .d{fill:var(--tinta)}
 .yo-p{fill:#2c6db022;stroke:#2c6db066;stroke-width:.4}
 .yo-d{fill:#2c6db0;stroke:#fff;stroke-width:1}
@@ -479,7 +505,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
       <div class="cap-tit"><span class="mono n">II</span><span class="mono">El recorrido</span><h2>El plano</h2></div>
       <div class="plano mapa" id="g-plano"></div>
       <div class="tarjeta" id="g-tarjeta" aria-live="polite"></div>
-      <div class="leyenda mono"><span><i style="background:var(--carmin)"></i>Lona</span><span><i class="lin"></i><b id="g-recorrido"></b></span><span><i style="border:1.5px solid var(--tinta)"></i>Referencia</span><span><i style="border:1.5px solid var(--tinta);border-radius:0"></i>Panel del mapa</span>
+      <div class="leyenda mono"><span><i style="background:var(--carmin)"></i>Lona</span><span><i class="lin"></i><b id="g-recorrido"></b></span><span><i class="hl"></i>Tu hilo: lo que ya has recorrido</span><span><i style="border:1.5px solid var(--tinta)"></i>Referencia</span><span><i style="border:1.5px solid var(--tinta);border-radius:0"></i>Panel del mapa</span>
         <span><i class="ed"></i>Vivienda</span><span><i class="ed o"></i>Corral, almacén u otro uso</span><span><i class="ed d"></i>Deteriorado</span><span><i class="ed r"></i>En ruina</span><span><i class="cv"></i>Curvas de nivel cada 2 m</span></div>
       <p class="fuente mono">Toca una lona o cualquier edificio · Edificios, usos y direcciones: Dirección General del Catastro · Relieve (MDT 5 m) y foto aérea de hoy (PNOA 2024): © Instituto Geográfico Nacional · Foto aérea de 1997-98 (OLISTAT): © Instituto Geográfico Nacional</p>
     </section>
@@ -583,6 +609,13 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   <div class="io-pie"><div class="io-puntos" id="io-puntos"><i class="on"></i><i></i><i></i></div><button type="button" class="io-sig mono" id="io-sig">Siguiente <b>→</b></button></div>
 </div>
 
+<div class="aviso mono" id="aviso" role="status" aria-live="polite"></div>
+<div class="huella-o" id="huella" role="dialog" aria-modal="true" aria-label="Tu huella">
+  <div class="huella-cab mono"><span>Tu huella en Coscojuela</span><button type="button" id="huella-x" aria-label="Cerrar">×</button></div>
+  <canvas id="huella-c" width="1080" height="1350"></canvas>
+  <p id="huella-txt"></p>
+  <div class="huella-bot"><button type="button" class="mono" id="huella-comp">Compartir</button><button type="button" class="mono sec" id="huella-guardar">Guardar imagen</button></div>
+</div>
 <div class="visor" id="visor" role="dialog" aria-label="Imagen ampliada"><img alt=""><p class="mono"></p></div>
 
 <nav class="barra" aria-label="Secciones">
@@ -623,7 +656,14 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     if (c.length > 3) return c.slice(0, 3).join(", ") + " y " + (c.length - 3) + " más";
     return c.length === 1 ? c[0] : c.slice(0, -1).join(", ") + " y " + c[c.length - 1];
   }
+  var HILO_NUEVO = false;   // el tramo que se acaba de coser se anima
   var VISTAS = (function(){ try { return JSON.parse(localStorage.getItem("lsqc-vistas")) || []; } catch(e){ return []; } })();
+  // vecinos conocidos: las personas identificadas de las lonas ya vistas
+  function conocidos(lista){
+    var vistos = {}, nombres = [];
+    (lista || VISTAS).forEach(function(n){ (F[n-1] && F[n-1].personas || []).forEach(function(p){ var k = idPersona(p); if (!vistos[k]) { vistos[k] = 1; nombres.push(p.nombre); } }); });
+    return nombres;
+  }
   function marcarVista(n){ if (VISTAS.indexOf(n) < 0) { VISTAS.push(n); try { localStorage.setItem("lsqc-vistas", JSON.stringify(VISTAS)); } catch(e){} } }
   function titulo(f, i){ return f.hecha || f.lona || ("Lona " + dos(i+1)); }
 
@@ -663,8 +703,16 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     (PL.caminos || []).forEach(function(c){ s += '<path class="camino" d="' + c + '" stroke-width="1.6"/>'; });
     // recorrido por las calles: tramo k va de la lona k a la k+1 (el tramo 0 sale del panel)
     var sig = activo && activo < N ? activo + 1 : 0;
+    var cosido = function(k){ return k === 0 ? VISTAS.indexOf(1) >= 0 : VISTAS.indexOf(k) >= 0 && VISTAS.indexOf(k + 1) >= 0; };
     PL.tramos.forEach(function(t, k){
       var pts = t.puntos.map(function(p){ return p.join(","); }).join(" ");
+      if (cosido(k) && k !== activo) {
+        var nuevo = activo && k === activo - 1 && HILO_NUEVO;
+        var lg = 0; for (var q = 1; q < t.puntos.length; q++) lg += Math.hypot(t.puntos[q][0] - t.puntos[q-1][0], t.puntos[q][1] - t.puntos[q-1][1]);
+        s += '<polyline class="hilo-base' + (nuevo ? ' nuevo' : '') + '" style="--l:' + Math.ceil(lg) + '" points="' + pts + '" stroke-width="' + 0.45 * z + '"/>';
+        s += '<polyline class="hilo" points="' + pts + '" stroke-width="' + 1.3 * z + '" stroke-dasharray="' + 2.2 * z + ' ' + 1.4 * z + '"' + (nuevo ? ' style="opacity:0;animation:aparece .6s 2.2s forwards"' : '') + '/>';
+        return;
+      }
       var cls = !activo ? "ruta" : (k === activo ? "ruta sigue" : "ruta tenue");
       s += '<polyline class="' + cls + '" points="' + pts + '" stroke-width="' + (k === activo && activo ? 1.1 : 0.9 * z) + '"' + (cls === "ruta sigue" ? '' : ' stroke-dasharray="0.1 ' + 2.4 * z + '"') + '/>';
     });
@@ -880,7 +928,10 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   $("g-cuenta").textContent = N + " fotografías";
   if (VISTAS.length) {
     var tr = ""; for (var k = 1; k <= N; k++) tr += '<i' + (VISTAS.indexOf(k) >= 0 ? ' class="si"' : '') + '></i>';
-    $("g-progreso").innerHTML = '<span>' + (VISTAS.length >= N ? "Has visto las " + N : "Has visto " + VISTAS.length + " de " + N) + '</span><span class="tramos">' + tr + '</span>';
+    var nc = conocidos().length;
+    $("g-progreso").innerHTML = '<span>' + (VISTAS.length >= N ? "Has visto las " + N : "Has visto " + VISTAS.length + " de " + N) + '</span><span class="tramos">' + tr + '</span>'
+      + '<span class="conocidos">' + (nc ? "Has conocido a " + nc + (nc === 1 ? " vecino" : " vecinos") + " de Coscojuela" : "") + '</span>'
+      + '<button type="button" class="ver-huella" id="g-huella">Ver tu huella →</button>';
   } else $("g-progreso").style.display = "none";
   $("g-mini").innerHTML = F.map(function(f, i){
     var n = i + 1;
@@ -1173,15 +1224,22 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     $("f-datos-wrap").style.display = d || f.revisar ? "" : "none";
     $("f-nota").textContent = f.revisar && E.borrador ? "Datos pendientes de confirmar" : "";
 
-    montarMapa($("f-plano"), n, null);
+    var antes = conocidos().length, eraNueva = VISTAS.indexOf(n) < 0;
     marcarVista(n);
+    HILO_NUEVO = eraNueva && n > 1 && VISTAS.indexOf(n - 1) >= 0;
+    montarMapa($("f-plano"), n, null);
+    if (eraNueva) {
+      var ahora = conocidos().length, mas = ahora - antes;
+      avisar(mas > 0 ? (mas === 1 ? "Has conocido a un vecino más" : "Has conocido a " + mas + " vecinos más") : "Lona " + dos(n) + " cosida a tu hilo",
+             (mas > 0 ? "Ya son " + ahora + " · " : "") + "llevas " + VISTAS.length + " de " + N + " lonas");
+    }
     if (n < N) {
       var a = PL.puntos[n-1], b = PL.puntos[n], rumbo = (Math.atan2(b[0] - a[0], a[1] - b[1]) * 180 / Math.PI + 360) % 360;
       var hacia = ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"][Math.round(rumbo / 45) % 8];
       $("f-sig").href = url(n+1);
       $("f-sig").innerHTML = '<span class="mono">Siguiente lona · ' + dos(n+1) + '</span><div class="sig-c"><img src="' + esc(F[n].img) + '" alt=""><div><strong>' + esc(F[n].lona || titulo(F[n], n)) + '</strong><em>A ' + PL.tramos[n].metros + ' m · hacia el ' + hacia + cuesta(desnivel(n+1)) + '</em></div></div><span class="fl">→</span>';
     }
-    else { $("f-sig").href = url(0); $("f-sig").innerHTML = '<span class="mono">Fin del recorrido</span><strong>Volver al proyecto</strong><span class="fl">→</span>'; }
+    else { $("f-sig").href = url(0) + "#huella"; $("f-sig").innerHTML = '<span class="mono">Fin del recorrido</span><strong>Ver tu huella</strong><span class="fl">→</span>'; }
     $("f-ant").textContent = n > 1 ? "← Lona " + dos(n-1) : "";
     $("f-ant").href = url(n > 1 ? n-1 : 0);
     document.title = "Lona " + dos(n) + " · Lo silenzio que conta";
@@ -1200,7 +1258,86 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     var el = h && document.getElementById(h);
     if (el) setTimeout(function(){ el.scrollIntoView(); }, 0);
   }
-  window.addEventListener("hashchange", ruta); ruta();
+  window.addEventListener("hashchange", function(){ if (location.hash === "#huella") abrirHuella(); else ruta(); });
+  ruta();
+
+  // ---------- aviso discreto ----------
+  var avisoT = null;
+  function avisar(titulo, sub){
+    var a = $("aviso"); a.innerHTML = '<b>' + esc(titulo) + '</b><span>' + esc(sub) + '</span>';
+    setTimeout(function(){ a.classList.add("on"); }, 900);
+    clearTimeout(avisoT); avisoT = setTimeout(function(){ a.classList.remove("on"); }, 5200);
+  }
+
+  // ---------- la huella: el recorrido como imagen ----------
+  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  function dibujarHuella(){
+    var cv = $("huella-c"), c = cv.getContext("2d"), Wc = cv.width, Hc = cv.height;
+    var tinta = "#1c1916", carmin = "#962033", piedra = "#ebe5d9", gris = "#857868";
+    c.fillStyle = piedra; c.fillRect(0, 0, Wc, Hc);
+    c.strokeStyle = "#c8bca8"; c.lineWidth = 2; c.strokeRect(36, 36, Wc - 72, Hc - 72);
+    var serif = '"Cormorant Garamond", Garamond, Georgia, serif', mono = '"IBM Plex Mono", Consolas, monospace';
+    var hoy = new Date(), fecha = hoy.getDate() + " de " + MESES[hoy.getMonth()] + " de " + hoy.getFullYear();
+    c.fillStyle = gris; c.font = "500 22px " + mono; c.textBaseline = "alphabetic";
+    if (c.letterSpacing !== undefined) c.letterSpacing = "5px";
+    c.fillText("LO SILENZIO QUE CONTA", 80, 110); c.textAlign = "right"; c.fillText("COSCOJUELA DE FANTOVA", Wc - 80, 110); c.textAlign = "left";
+    if (c.letterSpacing !== undefined) c.letterSpacing = "0px";
+    c.fillStyle = tinta; c.font = "italic 300 78px " + serif; c.fillText("Lo que me contó", 80, 210);
+    c.fillStyle = carmin; c.fillText("Coscojuela", 150, 290);
+    // el plano
+    var caja = { x: 120, y: 330, w: Wc - 240, h: 760 }, k = Math.min(caja.w / PL.ancho, caja.h / PL.alto);
+    var ox = caja.x + (caja.w - PL.ancho * k) / 2, oy = caja.y + (caja.h - PL.alto * k) / 2;
+    c.save(); c.translate(ox, oy); c.scale(k, k);
+    c.beginPath(); c.rect(-4, -4, PL.ancho + 8, PL.alto + 8); c.clip();
+    c.fillStyle = "rgba(42,37,33,.82)"; PL.edificios.forEach(function(e){ c.fill(new Path2D(e.d)); });
+    var linea = function(pts){ c.beginPath(); pts.forEach(function(p, i){ i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.stroke(); };
+    c.lineCap = "round"; c.lineJoin = "round";
+    PL.tramos.forEach(function(t, q){
+      var hecho = q === 0 ? VISTAS.indexOf(1) >= 0 : VISTAS.indexOf(q) >= 0 && VISTAS.indexOf(q + 1) >= 0;
+      if (hecho) { c.strokeStyle = "rgba(150,32,51,.4)"; c.lineWidth = .6; c.setLineDash([]); linea(t.puntos); c.strokeStyle = carmin; c.lineWidth = 1.7; c.setLineDash([2.6, 1.6]); linea(t.puntos); }
+      else { c.strokeStyle = "rgba(150,32,51,.35)"; c.lineWidth = .7; c.setLineDash([.1, 2.4]); linea(t.puntos); }
+    });
+    c.setLineDash([]);
+    PL.puntos.forEach(function(p, i){
+      var v = VISTAS.indexOf(i + 1) >= 0;
+      c.beginPath(); c.arc(p[0], p[1], v ? 4.2 : 2.6, 0, 7);
+      c.fillStyle = v ? carmin : piedra; c.fill(); c.lineWidth = .8; c.strokeStyle = v ? piedra : carmin; c.stroke();
+      if (v) { c.fillStyle = piedra; c.font = "500 4.4px " + mono; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(String(i + 1), p[0], p[1] + .2); c.textAlign = "left"; c.textBaseline = "alphabetic"; }
+    });
+    c.restore();
+    // las cifras
+    var nombres = conocidos(), nv = VISTAS.length;
+    c.strokeStyle = tinta; c.lineWidth = 2; c.beginPath(); c.moveTo(80, 1120); c.lineTo(Wc - 80, 1120); c.stroke();
+    c.fillStyle = carmin; c.font = "300 92px " + serif; c.fillText(String(nv), 80, 1215);
+    var w1 = c.measureText(String(nv)).width; c.fillStyle = tinta; c.font = "italic 300 34px " + serif; c.fillText(nv === 1 ? "lona" : "lonas", 92 + w1, 1212);
+    c.fillStyle = carmin; c.font = "300 92px " + serif; c.textAlign = "right"; c.fillText(String(nombres.length), Wc - 250, 1215);
+    c.fillStyle = tinta; c.font = "italic 300 34px " + serif; c.textAlign = "left"; c.fillText(nombres.length === 1 ? "vecino" : "vecinos", Wc - 238, 1212);
+    c.fillStyle = gris; c.font = "500 20px " + mono; if (c.letterSpacing !== undefined) c.letterSpacing = "4px";
+    c.fillText(fecha.toUpperCase(), 80, 1272); c.textAlign = "right"; c.fillText("QUECONTALOSILENZIO-LANG.GITHUB.IO", Wc - 80, 1272); c.textAlign = "left";
+    if (c.letterSpacing !== undefined) c.letterSpacing = "0px";
+    $("huella-txt").textContent = nombres.length ? "Has conocido a " + nombres.slice(0, 6).join(", ") + (nombres.length > 6 ? " y " + (nombres.length - 6) + " más" : "") + "." : "Cada lona que visites se cose a tu hilo.";
+  }
+  function abrirHuella(){
+    var o = $("huella"); o.classList.add("on"); document.documentElement.style.overflow = "hidden";
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(dibujarHuella);
+    dibujarHuella();
+  }
+  function cerrarHuella(){ $("huella").classList.remove("on"); document.documentElement.style.overflow = ""; if (location.hash === "#huella") history.replaceState(null, "", location.pathname + location.search); }
+  $("huella-x").onclick = cerrarHuella;
+  var nombreHuella = function(){ return "huella-coscojuela-" + new Date().toISOString().slice(0, 10) + ".png"; };
+  $("huella-guardar").onclick = function(){
+    $("huella-c").toBlob(function(b){ var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nombreHuella(); document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000); }, "image/png");
+  };
+  $("huella-comp").onclick = function(){
+    $("huella-c").toBlob(function(b){
+      var f = new File([b], nombreHuella(), { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: "Lo silenzio que conta", text: "Mi recorrido por Coscojuela de Fantova" }).catch(function(){});
+      else $("huella-guardar").onclick();
+    }, "image/png");
+  };
+  document.addEventListener("click", function(e){ if (e.target.closest("#g-huella")) abrirHuella(); });
+  if (!("canShare" in navigator)) $("huella-comp").style.display = "none";
+  if (location.hash === "#huella") abrirHuella();
 
   // barra inferior: marca la sección que se está viendo
   var enlacesBarra = [].slice.call(document.querySelectorAll(".barra a"));
