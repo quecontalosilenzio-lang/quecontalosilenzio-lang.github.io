@@ -89,8 +89,6 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .mapa.aereo .curvas{display:none}
 .mapa.aereo .edif path,.mapa.aereo .edif path.u-o,.mapa.aereo .edif path.s-d,.mapa.aereo .edif path.s-r{fill:#1c191622;stroke:#f6f2ea;stroke-width:.4;stroke-dasharray:none}
 .mapa.aereo .camino{stroke:#f6f2ea}
-.mapa.papel .edif path,.mapa.papel .edif path.u-o,.mapa.papel .edif path.s-d,.mapa.papel .edif path.s-r{fill:transparent;stroke:#1f3550;stroke-opacity:.55;stroke-width:.35}
-.mapa.papel .camino{stroke:#1f3550;stroke-opacity:.5}
 .mapa .lienzo{position:relative}
 .capas{position:absolute;left:8px;bottom:8px;display:flex;border:1px solid var(--tinta);background:var(--piedra);box-shadow:0 6px 16px -10px #000a}
 .capas button{border:0;background:none;padding:7px 10px 6px;color:var(--tinta2);cursor:pointer;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
@@ -482,7 +480,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
       <div class="tarjeta" id="g-tarjeta" aria-live="polite"></div>
       <div class="leyenda mono"><span><i style="background:var(--carmin)"></i>Lona</span><span><i class="lin"></i><b id="g-recorrido"></b></span><span><i style="border:1.5px solid var(--tinta)"></i>Referencia</span><span><i style="border:1.5px solid var(--tinta);border-radius:0"></i>Panel del mapa</span>
         <span><i class="ed"></i>Vivienda</span><span><i class="ed o"></i>Corral, almacén u otro uso</span><span><i class="ed d"></i>Deteriorado</span><span><i class="ed r"></i>En ruina</span><span><i class="cv"></i>Curvas de nivel cada 2 m</span></div>
-      <p class="fuente mono">Toca una lona o cualquier edificio · Edificios, usos y direcciones: Dirección General del Catastro · Relieve (MDT 5 m) y foto aérea de hoy (PNOA 2024): © Instituto Geográfico Nacional · Foto aérea de 1997-98 (OLISTAT) y plano de población de 1927 (encajado sobre el Catastro, con unos metros de margen): © Instituto Geográfico Nacional</p>
+      <p class="fuente mono">Toca una lona o cualquier edificio · Edificios, usos y direcciones: Dirección General del Catastro · Relieve (MDT 5 m) y foto aérea de hoy (PNOA 2024): © Instituto Geográfico Nacional · Foto aérea de 1997-98 (OLISTAT): © Instituto Geográfico Nacional</p>
     </section>
 
     <section class="capitulo" id="casas">
@@ -709,7 +707,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   function montarMapa(caja, activo, alTocar){
     caja.innerHTML = '<div class="barra-m"><button type="button" class="m-yo mono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>Dónde estoy</button>'
       + '<div class="mandos"><button type="button" class="m-mas" aria-label="Acercar">+</button><button type="button" class="m-menos" aria-label="Alejar">−</button></div></div>'
-      + '<div class="lienzo">' + plano(activo) + '<div class="capas"><button type="button" class="on" data-c="plano">Plano</button><button type="button" data-c="1927">1927</button><button type="button" data-c="1997">1997</button><button type="button" data-c="hoy">Hoy</button></div></div><p class="m-estado mono"></p><p class="m-ayuda mono">Con dos dedos: ampliar y mover el plano</p>';
+      + '<div class="lienzo">' + plano(activo) + '<div class="capas"><button type="button" class="on" data-c="plano">Plano</button><button type="button" data-c="1997">1997</button><button type="button" data-c="hoy">Hoy</button></div></div><p class="m-estado mono"></p><p class="m-ayuda mono">Con dos dedos: ampliar y mover el plano</p>';
     var svg = caja.querySelector(".lienzo svg"), base = vbInicial(activo), vb = base.slice();
     var MAXW = activo ? 150 : PL.ancho, MINW = 28;
     function aplicar(){
@@ -763,9 +761,8 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     [].forEach.call(caja.querySelectorAll(".capas button"), function(b){
       b.onclick = function(){
         var c = b.getAttribute("data-c"), img = svg.querySelector(".aerea");
-        if (img && c !== "plano") img.setAttribute("href", c === "1927" ? "fotos/plano-1927.jpg" : c === "1997" ? "fotos/aereo-1997.jpg" : "fotos/aereo.jpg");
+        if (img && c !== "plano") img.setAttribute("href", c === "1997" ? "fotos/aereo-1997.jpg" : "fotos/aereo.jpg");
         caja.classList.toggle("aereo", c !== "plano");
-        caja.classList.toggle("papel", c === "1927");
         [].forEach.call(caja.querySelectorAll(".capas button"), function(x){ x.classList.toggle("on", x === b); });
       };
     });
