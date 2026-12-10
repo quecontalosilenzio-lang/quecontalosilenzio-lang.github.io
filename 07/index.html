@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--META-->
+<base href="../">
+<title>Lona 07 · Calle Soldevilla — Lo silenzio que conta</title>
+<meta name="description" content="Teresa de Rañín. La lona está en Pasadas las cuatro esquinas.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Lo silenzio que conta">
+<meta property="og:title" content="Lona 07 · Calle Soldevilla — Lo silenzio que conta">
+<meta property="og:description" content="Teresa de Rañín. La lona está en Pasadas las cuatro esquinas.">
+<meta property="og:url" content="https://quecontalosilenzio-lang.github.io/07/">
+<meta property="og:image" content="https://quecontalosilenzio-lang.github.io/og/07.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ebe5d9'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23962033'/%3E%3C/svg%3E">
+<!--/META-->
+<meta name="theme-color" content="#ebe5d9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --piedra:#ebe5d9; --piedra2:#e2dacb; --linea:#c8bca8;
+  --tinta:#1c1916; --tinta2:#4a423a; --gris:#857868;
+  --carmin:#962033;
+  --serif:"Cormorant Garamond","EB Garamond",Garamond,Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --m:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background:var(--piedra);color:var(--tinta);font-family:var(--serif);font-size:20px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:lining-nums}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .33  0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1.6}
+.ancho{max-width:680px;margin:0 auto;padding:0 var(--m)}
+.vista{display:none}
+.vista.on{display:block}
+.on .sube{animation:sube .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.d1{animation-delay:.08s!important}.d2{animation-delay:.18s!important}.d3{animation-delay:.3s!important}
+
+.cinta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px var(--m);border-bottom:1px solid var(--linea);color:var(--tinta2)}
+.cinta a:hover{color:var(--carmin)}
+.prueba{background:var(--tinta);color:var(--piedra);text-align:center;padding:5px}
+
+/* sello de casa: el nombre de la casa, como se conoce a la gente en el pueblo */
+.casa{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--carmin);border:1px solid currentColor;border-radius:2px;padding:3px 7px 2px;line-height:1.3;vertical-align:middle;white-space:nowrap}
+
+/* ============ VISTA GENERAL ============ */
+.portada{padding-top:56px}
+.antet{color:var(--gris);display:flex;gap:10px;align-items:center}
+.antet::before{content:"";width:28px;height:1px;background:var(--carmin)}
+h1{font-weight:300;font-size:clamp(64px,19vw,132px);line-height:.84;letter-spacing:-.025em;margin:26px 0 0}
+h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
+.foto{margin:44px 0 0}
+.foto img{display:block;width:100%;height:auto;filter:sepia(.18) contrast(1.02);mix-blend-mode:multiply}
+.foto figcaption{display:flex;justify-content:space-between;gap:16px;color:var(--gris);padding:10px var(--m) 0}
+@media(min-width:760px){.foto{max-width:760px;margin-left:auto;margin-right:auto}.foto figcaption{padding-left:0;padding-right:0}}
+.pregunta{font-style:italic;font-weight:300;font-size:clamp(34px,9vw,52px);line-height:1.08;letter-spacing:-.01em;margin:64px 0 0;text-indent:-.32em}
+.capitulo{padding:84px 0 0}
+.cap-tit{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--tinta);padding-top:12px;margin-bottom:34px}
+.cap-tit .n{color:var(--carmin)}
+.cap-tit h2{font-weight:400;font-style:italic;font-size:30px;line-height:1;margin-left:auto}
+.texto p{color:var(--tinta2);margin-bottom:18px;hyphens:auto}
+.texto p:first-child{font-size:25px;line-height:1.38;color:var(--tinta)}
+.firma{margin-top:30px;color:var(--gris)}
+.intro{color:var(--tinta2);margin:-14px 0 30px;font-style:italic}
+
+/* plano real (Catastro) */
+.plano svg{display:block;width:100%;height:auto}
+.edif path{fill:#2a2521;transition:fill .2s}
+.edif path.con-casa{fill:#3b2a28;cursor:pointer}
+.edif path.con-casa.elegido,.edif path.con-casa:hover{fill:var(--carmin)}
+.casa-txt{font-family:var(--serif);font-style:italic;fill:var(--piedra);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#2a2521;pointer-events:none}
+.ed-num{font-family:var(--mono);fill:#ffd36b;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.ruta{fill:none;stroke:var(--carmin);stroke-linecap:round;stroke-linejoin:round}
+.ruta.tenue{opacity:.35}
+.ruta.sigue{stroke-dasharray:none}
+.pt.elegido .d{fill:var(--tinta)}
+.yo-p{fill:#2c6db022;stroke:#2c6db066;stroke-width:.4}
+.yo-d{fill:#2c6db0;stroke:#fff;stroke-width:1}
+.mapa{position:relative}
+.mapa .lienzo{overflow:hidden}
+.mapa svg{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.mapa:not(.cerca) .casa-txt{display:none}
+.barra-m{display:flex;justify-content:space-between;align-items:stretch;gap:10px;margin-bottom:10px}
+.mandos{display:flex;border:1px solid var(--tinta);background:var(--piedra)}
+.mandos button{width:38px;height:36px;border:0;background:none;font:400 20px/1 var(--mono);color:var(--tinta);cursor:pointer}
+.mandos button+button{border-left:1px solid var(--linea)}
+.m-yo{display:flex;align-items:center;gap:7px;background:var(--piedra);border:1px solid var(--tinta);padding:8px 10px;color:var(--tinta);cursor:pointer}
+.m-yo svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.m-yo.on{background:#2c6db0;border-color:#2c6db0;color:#fff}
+.m-estado{color:#2c6db0;margin-top:6px;min-height:0}
+.m-estado:empty{display:none}
+.tarjeta{display:none;position:relative;margin-top:12px;background:#f6f2ea;border-left:2px solid var(--carmin);padding:12px 40px 12px 12px;gap:14px;align-items:flex-start;box-shadow:0 14px 30px -22px #3a281888;animation:sube .4s ease both}
+.tarjeta.on{display:flex}
+.tarjeta img{width:96px;height:auto;flex:none;filter:sepia(.12)}
+.tj-t{min-width:0}
+.tj-t .mono{color:var(--gris);display:block}
+.tj-t strong{display:block;font-weight:400;font-style:italic;font-size:26px;line-height:1.05;margin-top:2px}
+.tj-t em{display:block;font-style:normal;font-size:17px;color:var(--tinta2);line-height:1.3;margin-top:5px}
+.tj-t em a{font-family:var(--mono);font-size:11px;color:var(--carmin)}
+.tj-t>a{display:inline-block;margin-top:9px;color:var(--carmin);border-bottom:1px solid currentColor}
+.tj-x{position:absolute;right:6px;top:4px;border:0;background:none;font:300 26px/1 var(--serif);color:var(--gris);cursor:pointer;padding:4px 8px}
+.leyenda i.lin{width:18px;height:0;border-radius:0;border-top:2px dotted var(--carmin)}
+.leyenda b{font-weight:400}
+.camino{fill:none;stroke:#2a2521;stroke-linecap:round;stroke-linejoin:round}
+.rotulo{font-family:var(--mono);fill:var(--tinta2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--piedra);stroke-linejoin:round}
+.zona{font-family:var(--serif);font-style:italic;fill:var(--tinta);paint-order:stroke;stroke:var(--piedra);stroke-linejoin:round}
+.ref{fill:var(--piedra);stroke:var(--tinta)}
+.panel{fill:var(--piedra);stroke:var(--tinta)}
+.pt{cursor:pointer}
+.pt .d{fill:var(--carmin);stroke:var(--piedra)}
+.pt text{font-family:var(--mono);font-weight:500;fill:var(--piedra);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pt .halo{fill:none;stroke:var(--carmin);opacity:0}
+.pt.activo .halo{animation:onda 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes onda{0%{transform:scale(1);opacity:.9}100%{transform:scale(3);opacity:0}}
+.pt.apagado .d{fill:#a8998a}
+.pt.sig .d{fill:var(--piedra);stroke:var(--carmin)}
+.pt.sig text{fill:var(--carmin)}
+.aqui rect{fill:var(--carmin)}
+.aqui text{font-family:var(--mono);font-weight:500;letter-spacing:.16em;fill:var(--piedra);dominant-baseline:central;text-anchor:middle}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--gris);margin-top:16px}
+.leyenda span{display:flex;align-items:center;gap:8px}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.fuente{color:var(--gris);margin-top:8px;font-size:9px}
+
+.indice{list-style:none}
+.indice a{display:grid;grid-template-columns:42px 1fr 18px;align-items:baseline;gap:0 10px;padding:16px 0 15px;border-bottom:1px solid var(--linea);transition:padding .3s}
+.indice a:hover{padding-left:6px}
+.indice .num{color:var(--carmin);font-size:11px;grid-column:1;grid-row:1}
+.indice strong{font-weight:400;font-size:23px;line-height:1.15;grid-column:2;grid-row:1;min-width:0}
+.indice em{grid-column:2;grid-row:2;font-size:17px;color:var(--gris);line-height:1.3;margin-top:3px}
+.indice .fl{color:var(--carmin);font-family:var(--mono);font-size:14px;grid-column:3;grid-row:1}
+
+/* las casas */
+.casas{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.casa-b{padding:16px 0 18px;border-bottom:1px solid var(--linea);break-inside:avoid}
+.casa-b h3{font-weight:300;font-style:italic;font-size:30px;line-height:1.05}
+.casa-b h3 small{display:block;font:500 9.5px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:var(--carmin);margin-bottom:3px}
+.casa-b ul{list-style:none;margin-top:8px}
+.casa-b li{font-size:19px;line-height:1.35;display:flex;justify-content:space-between;gap:8px}
+.casa-b li a{font-family:var(--mono);font-size:10.5px;color:var(--carmin);letter-spacing:.06em;white-space:nowrap}
+.casa-b li a:hover{text-decoration:underline}
+.casa-b.otras{grid-column:1/-1}
+.casa-b.otras ul{columns:2;column-gap:22px}
+.casa-b.otras li{break-inside:avoid}
+
+.colofon{margin-top:96px;padding:46px 0 60px;border-top:1px solid var(--tinta);color:var(--tinta2)}
+.colofon dl{display:grid;grid-template-columns:110px 1fr;gap:14px 16px}
+.colofon dt{color:var(--gris);padding-top:4px}
+.colofon dd{font-size:18px;line-height:1.4}
+.colofon dd a{border-bottom:1px solid var(--linea)}
+
+/* ============ FICHA DE LONA ============ */
+.f-cab{padding:34px 0 0;display:flex;align-items:flex-end;gap:16px}
+.f-num{font-weight:300;font-size:86px;line-height:.74;letter-spacing:-.04em;color:var(--carmin)}
+.f-cab-t{padding-bottom:2px;min-width:0}
+.f-cab-t .mono{color:var(--gris);display:block}
+.f-cab-t h2{font-weight:300;font-style:italic;font-size:clamp(30px,8.4vw,44px);line-height:1;letter-spacing:-.01em;margin-top:4px}
+.copia{margin:28px 0 0;position:relative}
+.copia .marco{position:relative;background:#f6f2ea;padding:10px 10px 12px;box-shadow:0 1px 0 #00000014,0 22px 40px -26px #3a281866}
+.copia img{display:block;width:100%;height:auto;filter:sepia(.12) contrast(1.03)}
+.copia .capa{position:absolute;inset:10px 10px 12px}
+.marca{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--piedra);color:var(--tinta);border:1.5px solid var(--tinta);font:500 11px/23px var(--mono);text-align:center;cursor:pointer;transition:transform .25s,background .25s,color .25s;box-shadow:0 2px 8px #0005}
+.marca.on{background:var(--carmin);border-color:var(--carmin);color:#fff;transform:translate(-50%,-50%) scale(1.25)}
+.copia figcaption{display:flex;justify-content:space-between;gap:12px;color:var(--gris);margin-top:10px}
+.personas{list-style:none;margin-top:30px;border-top:1px solid var(--tinta)}
+.personas li{display:grid;grid-template-columns:38px 1fr;align-items:start;padding:14px 0 13px;border-bottom:1px solid var(--linea);cursor:default;transition:background .25s}
+.personas li.on{background:linear-gradient(90deg,#96203314,transparent)}
+.personas .n{font:500 11px/1 var(--mono);color:var(--carmin);padding-top:11px;letter-spacing:.06em}
+.personas b{font-weight:400;font-size:30px;line-height:1.05;margin-right:10px}
+.personas .ape{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-top:6px}
+.personas .otra{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--gris);margin-top:4px}
+.personas .otra a{color:var(--carmin)}
+.personas-tit{display:flex;justify-content:space-between;color:var(--gris);margin-top:30px;margin-bottom:-22px}
+.anonimo{font-style:italic;font-size:24px;line-height:1.3;color:var(--tinta2);margin-top:30px}
+.anonimo a{color:var(--carmin);border-bottom:1px solid currentColor}
+.f-historia{margin-top:46px}
+.f-historia p{font-size:22px;line-height:1.5;margin-bottom:16px;color:var(--tinta2)}
+.f-historia p:first-child{font-size:25px;line-height:1.4;color:var(--tinta)}
+.f-pend{margin-top:40px;border-left:1px solid var(--carmin);padding:2px 0 2px 16px;color:var(--gris)}
+.bloque{margin-top:56px}
+.bloque-tit{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--tinta);padding-top:10px;margin-bottom:20px}
+.bloque-tit a,.bloque-tit span+span{color:var(--gris)}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.datos div{min-width:0}
+.datos .mono{color:var(--gris);display:block;margin-bottom:6px}
+.datos p{font-size:23px;line-height:1.2}
+.nota{margin-top:22px;color:var(--carmin)}
+#f-plano{border:1px solid var(--linea)}
+.siguiente{display:block;margin-top:64px;border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta);padding:20px 0 24px;position:relative}
+.siguiente .mono{color:var(--gris)}
+.siguiente strong{display:block;font-weight:300;font-style:italic;font-size:clamp(34px,9vw,48px);line-height:1.05;margin-top:8px;padding-right:44px}
+.siguiente .fl{position:absolute;right:0;bottom:24px;font-family:var(--mono);font-size:24px;color:var(--carmin);transition:transform .3s}
+.siguiente:hover .fl{transform:translateX(6px)}
+.pie-f{display:flex;justify-content:space-between;gap:16px;padding:22px 0 64px;color:var(--tinta2)}
+.pie-f a:hover{color:var(--carmin)}
+</style>
+</head>
+<body>
+
+<!-- ================= VISTA GENERAL (QR del panel) ================= -->
+<main id="general" class="vista">
+  <div class="cinta mono"><span>Lo silenzio que conta</span><span id="g-pueblo"></span></div>
+  <div class="ancho portada">
+    <div class="antet mono sube">Proyecto de memoria</div>
+    <h1 class="sube d1">Lo silenzio<i>que conta</i></h1>
+  </div>
+  <figure class="foto sube d2">
+    <img src="fotos/portada.jpg" alt="Cinco vecinas de Coscojuela apoyadas en un muro de piedra" width="1100" height="694">
+    <figcaption class="mono"><span>Archivo histórico del pueblo</span><span>Foto: Antonio Buil</span></figcaption>
+  </figure>
+  <div class="ancho">
+    <p class="pregunta sube d3" id="g-pregunta"></p>
+
+    <section class="capitulo" id="proyecto">
+      <div class="cap-tit"><span class="mono n">I</span><span class="mono">El proyecto</span><h2>Cuatro calles</h2></div>
+      <div class="texto" id="g-texto"></div>
+      <p class="firma mono" id="g-creditos"></p>
+    </section>
+
+    <section class="capitulo" id="plano">
+      <div class="cap-tit"><span class="mono n">II</span><span class="mono">El recorrido</span><h2>El plano</h2></div>
+      <div class="plano mapa" id="g-plano"></div>
+      <div class="tarjeta" id="g-tarjeta" aria-live="polite"></div>
+      <div class="leyenda mono"><span><i style="background:var(--carmin)"></i>Lona</span><span><i class="lin"></i><b id="g-recorrido"></b></span><span><i style="border:1.5px solid var(--tinta)"></i>Referencia</span><span><i style="border:1.5px solid var(--tinta);border-radius:0"></i>Panel del mapa</span></div>
+      <p class="fuente mono">Toca una lona o una casa con nombre · Edificios: Dirección General del Catastro</p>
+    </section>
+
+    <section class="capitulo" id="lonas">
+      <div class="cap-tit"><span class="mono n">III</span><span class="mono">Las lonas</span><h2 id="g-cuenta"></h2></div>
+      <ol class="indice" id="g-indice"></ol>
+    </section>
+
+    <section class="capitulo" id="casas">
+      <div class="cap-tit"><span class="mono n">IV</span><span class="mono">La gente</span><h2>Las casas</h2></div>
+      <p class="intro">En el pueblo a cada persona se la conocía por su casa. Aquí están todas las que aparecen en las lonas, y en cuáles salen.</p>
+      <div class="casas" id="g-casas"></div>
+    </section>
+
+    <footer class="colofon">
+      <dl>
+        <dt class="mono">Organiza</dt><dd id="g-organiza"></dd>
+        <dt class="mono">Fotografía</dt><dd>Antonio Buil · FotoNosotros, y archivos de las vecinas y vecinos</dd>
+        <dt class="mono">Con el apoyo</dt><dd>Gobierno de Aragón</dd>
+        <dt class="mono">Síguenos</dt><dd><a id="g-insta" target="_blank" rel="noopener"></a></dd>
+      </dl>
+    </footer>
+  </div>
+</main>
+
+<!-- ================= FICHA DE UNA LONA (QR de cada foto) ================= -->
+<main id="ficha" class="vista">
+  <div class="cinta mono"><a href="./">← Lo silenzio que conta</a><span id="f-pos"></span></div>
+  <div class="ancho">
+    <div class="f-cab sube">
+      <div class="f-num" id="f-num"></div>
+      <div class="f-cab-t"><span class="mono" id="f-etq"></span><h2 id="f-lugar"></h2></div>
+    </div>
+
+    <figure class="copia sube d1">
+      <div class="marco"><img id="f-img" alt=""><div class="capa" id="f-marcas"></div></div>
+      <figcaption class="mono"><span id="f-pie"></span><span>Toca un nombre</span></figcaption>
+    </figure>
+
+    <div class="sube d2" id="f-personas"></div>
+    <div id="f-historia"></div>
+
+    <section class="bloque" id="f-datos-wrap">
+      <div class="bloque-tit mono"><span>La fotografía</span><span></span></div>
+      <div class="datos" id="f-datos"></div>
+      <p class="nota mono" id="f-nota"></p>
+    </section>
+
+    <section class="bloque">
+      <div class="bloque-tit mono"><span>Dónde estás</span><a href="./#plano">Plano completo →</a></div>
+      <div class="plano mapa" id="f-plano"></div>
+    </section>
+
+    <a class="siguiente" id="f-sig"></a>
+    <div class="pie-f mono"><a id="f-ant"></a><a href="./#lonas">Todas las lonas</a></div>
+  </div>
+</main>
+
+<script>window.LONA = 7;</script>
+<script src="datos.js"></script>
+<script src="plano.js"></script>
+<script>
+(function(){
+  var E = window.EXPO, F = E.fotos, N = F.length, PL = window.PLANO;
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var dos = function(n){ return (n < 10 ? "0" : "") + n; };
+  // cada lona vive en su carpeta: 06/ (las páginas de las lonas llevan <base href="../">)
+  var url = function(n){ return n ? dos(n) + "/" : "./"; };
+  var ir = function(n){ location.href = new URL(url(n), document.baseURI).href; };
+  var parrafos = function(t){ return String(t).split(/\n\s*\n/).map(function(p){ return "<p>" + esc(p.trim()) + "</p>"; }).join(""); };
+
+  if (E.borrador) document.body.insertAdjacentHTML("afterbegin", '<div class="prueba mono">Versión de prueba · textos pendientes de revisión</div>');
+
+  // ---------- personas y casas ----------
+  function sello(c){ return /^de(l)?\s/i.test(c) ? c : "Casa " + c; }
+  function claveCasa(c){ return String(c).replace(/^(de la|del|de)\s+/i, "").trim(); }
+  function quien(p){ return p.nombre + (p.casa && /^de(l)?\s/i.test(p.casa) ? " " + p.casa : ""); }
+  function idPersona(p){ return (p.nombre + "|" + (p.casa || "") + "|" + (p.apellidos || "")).toLowerCase(); }
+  // en qué lonas sale cada persona
+  var apariciones = {};
+  F.forEach(function(f, i){ (f.personas || []).forEach(function(p){ var k = idPersona(p); (apariciones[k] = apariciones[k] || []).push(i + 1); }); });
+
+  function corto(f){
+    var c = (f.personas || []).map(quien);
+    if (!c.length) return "Personas sin identificar";
+    if (c.length > 3) return c.slice(0, 3).join(", ") + " y " + (c.length - 3) + " más";
+    return c.length === 1 ? c[0] : c.slice(0, -1).join(", ") + " y " + c[c.length - 1];
+  }
+  function titulo(f, i){ return f.hecha || f.lona || ("Lona " + dos(i+1)); }
+
+  // ---------- plano real (Catastro) ----------
+  var CASAS_PLANO = {};
+  (E.casasPlano || []).forEach(function(c){ CASAS_PLANO[c.edificio] = c.casa; });
+  var VER_EDIFICIOS = /[?&]edificios\b/.test(location.search);
+  var minutos = function(m){ return Math.max(5, Math.round(m / 50 / 5) * 5); };   // a paso tranquilo, unos 3 km/h
+
+  function vbInicial(activo){
+    if (!activo) return [0, 0, PL.ancho, PL.alto];
+    var P = PL.puntos[activo-1], w = 96, h = 72;
+    return [Math.min(Math.max(P[0] - w/2, 0), PL.ancho - w), Math.min(Math.max(P[1] - h/2, 0), PL.alto - h), w, h];
+  }
+  function plano(activo){
+    var W = PL.ancho, H = PL.alto, z = activo ? 0.5 : 1, vb = vbInicial(activo);
+    var s = '<svg viewBox="' + vb.join(" ") + '" role="img" aria-label="Plano de Coscojuela de Fantova con las lonas y el recorrido">';
+    s += '<g class="edif">' + PL.edificios.map(function(e){
+      return '<path d="' + e.d + '" data-e="' + e.n + '"' + (CASAS_PLANO[e.n] ? ' class="con-casa"' : '') + '/>';
+    }).join("") + '</g>';
+    (PL.caminos || []).forEach(function(c){ s += '<path class="camino" d="' + c + '" stroke-width="1.6"/>'; });
+    // recorrido por las calles: tramo k va de la lona k a la k+1 (el tramo 0 sale del panel)
+    var sig = activo && activo < N ? activo + 1 : 0;
+    PL.tramos.forEach(function(t, k){
+      var pts = t.puntos.map(function(p){ return p.join(","); }).join(" ");
+      var cls = !activo ? "ruta" : (k === activo ? "ruta sigue" : "ruta tenue");
+      s += '<polyline class="' + cls + '" points="' + pts + '" stroke-width="' + (k === activo && activo ? 1.1 : 0.9 * z) + '"' + (cls === "ruta sigue" ? '' : ' stroke-dasharray="0.1 ' + 2.4 * z + '"') + '/>';
+    });
+    var t = function(x, y, txt, cls, rot, size){
+      return '<text class="' + cls + '" x="' + x + '" y="' + y + '" font-size="' + (size * z) + '" stroke-width="' + (size * z * 0.45) + '"' + (rot ? ' transform="rotate(' + rot + ' ' + x + ' ' + y + ')"' : '') + '>' + txt + '</text>';
+    };
+    s += t(46, 36, "Lo Barrio", "zona", 0, 10) + t(2, 118, "Lo Lugar", "zona", 0, 10) + t(150, 172, "Soldevilla", "zona", 0, 10);
+    s += t(36, 186, "Calle Mayor", "rotulo", 15, 3.6) + t(80, 176, "Iglesia", "rotulo", -40, 3.6) + t(62, 129, "Del Mayo", "rotulo", -55, 3.6);
+    s += t(40, 143, "Santa Bárbara", "rotulo", -3, 3.6) + t(98, 236, "Rosario", "rotulo", -75, 3.6) + t(62, 205, "Los Huertos", "rotulo", 0, 3.6);
+    PL.refs.forEach(function(r){
+      s += '<circle class="ref" cx="' + r.p[0] + '" cy="' + r.p[1] + '" r="' + (2.6 * z) + '" stroke-width="' + (0.9 * z) + '"/>';
+      s += t(r.p[0] + 4 * z, r.p[1] + 1.3 * z, r.t, "rotulo", 0, 3.6);
+    });
+    // casas con nombre, rotuladas sobre su edificio
+    PL.edificios.forEach(function(e){
+      if (CASAS_PLANO[e.n]) s += '<text class="casa-txt" x="' + e.c[0] + '" y="' + e.c[1] + '" font-size="' + 3.4 * z + '" stroke-width="' + 1.2 * z + '">casa ' + esc(CASAS_PLANO[e.n]) + '</text>';
+      if (VER_EDIFICIOS) s += '<text class="ed-num" x="' + e.c[0] + '" y="' + e.c[1] + '" font-size="' + 3.2 * z + '">' + e.n + '</text>';
+    });
+    var pn = PL.panel; s += '<rect class="panel" x="' + (pn[0] - 2.6*z) + '" y="' + (pn[1] - 2.6*z) + '" width="' + 5.2*z + '" height="' + 5.2*z + '" stroke-width="' + (0.9*z) + '"/>' + t(pn[0] - 30*z, pn[1] + 8*z, "Panel del mapa", "rotulo", 0, 3.6);
+    PL.puntos.forEach(function(p, i){
+      var n = i + 1, cls = n === activo ? " activo" : n === sig ? " sig" : activo ? " apagado" : "", r = (n === activo ? 6 : 5) * z;
+      s += '<a href="' + url(n) + '" class="pt' + cls + '" data-n="' + n + '" aria-label="Lona ' + n + '">'
+        + '<circle class="halo" cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" stroke-width="' + 0.6*z + '"/>'
+        + '<circle class="d" cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" stroke-width="' + 0.9*z + '"/>'
+        + '<text x="' + p[0] + '" y="' + p[1] + '" font-size="' + 4.4*z + '">' + n + '</text></a>';
+    });
+    if (activo) {
+      var q = PL.puntos[activo-1], tw = 24, th = 6, tx = q[0] + 5 + tw > W ? q[0] - 5 - tw : q[0] + 5;
+      s += '<g class="aqui"><rect x="' + tx + '" y="' + (q[1] - th/2) + '" width="' + tw + '" height="' + th + '"/><text x="' + (tx + tw/2) + '" y="' + q[1] + '" font-size="2.5">ESTÁS AQUÍ</text></g>';
+    }
+    s += '<g class="yo"></g>';
+    return s + '</svg>';
+  }
+
+  // Envoltorio del plano: zoom con dos dedos o botones, arrastrar, «Dónde estoy»
+  var MAPAS = [];
+  function montarMapa(caja, activo, alTocar){
+    caja.innerHTML = '<div class="barra-m"><button type="button" class="m-yo mono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>Dónde estoy</button>'
+      + '<div class="mandos"><button type="button" class="m-mas" aria-label="Acercar">+</button><button type="button" class="m-menos" aria-label="Alejar">−</button></div></div>'
+      + '<div class="lienzo">' + plano(activo) + '</div><p class="m-estado mono"></p>';
+    var svg = caja.querySelector(".lienzo svg"), base = vbInicial(activo), vb = base.slice();
+    var MAXW = activo ? 150 : PL.ancho, MINW = 28;
+    function aplicar(){
+      vb[2] = Math.min(Math.max(vb[2], MINW), MAXW); vb[3] = vb[2] * base[3] / base[2];
+      vb[0] = Math.min(Math.max(vb[0], -10), PL.ancho + 10 - vb[2]); vb[1] = Math.min(Math.max(vb[1], -10), PL.alto + 10 - vb[3]);
+      svg.setAttribute("viewBox", vb.join(" "));
+      svg.style.touchAction = vb[2] < base[2] * 0.98 ? "none" : "pan-y";
+      caja.classList.toggle("cerca", vb[2] < 140);   // los nombres de casa solo se leen al acercarse
+    }
+    function zoom(f, cx, cy){
+      if (cx == null) { cx = vb[0] + vb[2] / 2; cy = vb[1] + vb[3] / 2; }
+      var nw = Math.min(Math.max(vb[2] / f, MINW), MAXW), k = nw / vb[2];
+      vb[0] = cx - (cx - vb[0]) * k; vb[1] = cy - (cy - vb[1]) * k; vb[2] = nw; aplicar();
+    }
+    function aSvg(px, py){ var r = svg.getBoundingClientRect(); return [vb[0] + (px - r.left) / r.width * vb[2], vb[1] + (py - r.top) / r.height * vb[3]]; }
+    caja.querySelector(".m-mas").onclick = function(){ zoom(1.6); };
+    caja.querySelector(".m-menos").onclick = function(){ zoom(1 / 1.6); };
+    // gestos
+    var dedos = {}, movido = false, pinza = null;
+    svg.addEventListener("pointerdown", function(e){ dedos[e.pointerId] = [e.clientX, e.clientY]; movido = false; pinza = null; });
+    svg.addEventListener("pointermove", function(e){
+      if (!dedos[e.pointerId]) return;
+      var ids = Object.keys(dedos), antes = dedos[e.pointerId];
+      dedos[e.pointerId] = [e.clientX, e.clientY];
+      if (ids.length === 2) {
+        var a = dedos[ids[0]], b = dedos[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]), c = aSvg((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+        if (pinza) zoom(d / pinza, c[0], c[1]);
+        pinza = d; movido = true;
+      } else if (ids.length === 1 && vb[2] < base[2] * 0.98) {
+        var r = svg.getBoundingClientRect(), dx = e.clientX - antes[0], dy = e.clientY - antes[1];
+        if (Math.abs(dx) + Math.abs(dy) > 2) movido = true;
+        vb[0] -= dx / r.width * vb[2]; vb[1] -= dy / r.height * vb[3]; aplicar();
+      }
+    });
+    var soltar = function(e){ delete dedos[e.pointerId]; if (Object.keys(dedos).length < 2) pinza = null; };
+    svg.addEventListener("pointerup", soltar); svg.addEventListener("pointercancel", soltar);
+    svg.addEventListener("click", function(e){
+      if (movido) { e.preventDefault(); e.stopPropagation(); movido = false; return; }
+      if (alTocar) alTocar(e, svg);
+    }, true);
+    caja.querySelector(".m-yo").onclick = function(){ localizar(); };
+    var mapa = { caja: caja, svg: svg, centrar: function(x, y){ if (x < vb[0] || x > vb[0] + vb[2] || y < vb[1] || y > vb[1] + vb[3]) { vb[0] = x - vb[2] / 2; vb[1] = y - vb[3] / 2; aplicar(); } } };
+    MAPAS.push(mapa); aplicar(); pintarYo(mapa);
+    return mapa;
+  }
+
+  // «Dónde estoy»: el GPS funciona aunque no haya datos
+  var yo = null, vigilando = null;
+  function pintarYo(mapa){
+    var g = mapa.svg.querySelector(".yo"), boton = mapa.caja.querySelector(".m-yo"), estado = mapa.caja.querySelector(".m-estado");
+    boton.classList.toggle("on", vigilando !== null);
+    if (!yo) { g.innerHTML = ""; return; }
+    if (yo.error) { g.innerHTML = ""; estado.textContent = yo.error; return; }
+    var fuera = yo.x < -40 || yo.x > PL.ancho + 40 || yo.y < -40 || yo.y > PL.alto + 40;
+    if (fuera) {
+      var km = Math.hypot(yo.x - PL.ancho / 2, yo.y - PL.alto / 2) / 1000;
+      g.innerHTML = ""; estado.textContent = "Estás fuera del pueblo, a unos " + (km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1).replace(".", ",") + " km") + " del centro";
+      return;
+    }
+    estado.textContent = yo.precision > 30 ? "Posición aproximada (±" + Math.round(yo.precision) + " m)" : "";
+    g.innerHTML = '<circle class="yo-p" cx="' + yo.x + '" cy="' + yo.y + '" r="' + Math.min(yo.precision, 60) + '"/><circle class="yo-d" cx="' + yo.x + '" cy="' + yo.y + '" r="2.6"/>';
+  }
+  function localizar(){
+    if (vigilando !== null) { navigator.geolocation.clearWatch(vigilando); vigilando = null; yo = null; MAPAS.forEach(pintarYo); MAPAS.forEach(function(m){ m.caja.querySelector(".m-estado").textContent = ""; }); return; }
+    if (!navigator.geolocation) { yo = { error: "Este móvil no permite ver la posición" }; MAPAS.forEach(pintarYo); return; }
+    var primera = true;
+    MAPAS.forEach(function(m){ m.caja.querySelector(".m-estado").textContent = "Buscando tu posición…"; });
+    vigilando = navigator.geolocation.watchPosition(function(p){
+      var G = PL.geo;
+      yo = { x: (p.coords.longitude - G.lon0) * G.mx, y: (G.lat0 - p.coords.latitude) * G.my, precision: p.coords.accuracy };
+      MAPAS.forEach(function(m){ pintarYo(m); if (primera) m.centrar(yo.x, yo.y); });
+      primera = false;
+    }, function(err){
+      yo = { error: err.code === 1 ? "Sin permiso para ver tu posición: actívalo en el navegador" : "No se ha podido encontrar tu posición" };
+      if (vigilando !== null) navigator.geolocation.clearWatch(vigilando); vigilando = null;
+      MAPAS.forEach(pintarYo);
+    }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+    MAPAS.forEach(pintarYo);
+  }
+
+  // Tarjeta del plano general: al tocar una lona o una casa con nombre
+  function tarjetaLona(n){
+    var f = F[n-1];
+    return '<img src="' + esc(f.img) + '" alt=""><div class="tj-t"><span class="mono">Lona ' + dos(n) + (n > 1 ? ' · a ' + PL.tramos[n-1].metros + ' m de la ' + dos(n-1) : ' · la primera') + '</span>'
+      + '<strong>' + esc(titulo(f, n-1)) + '</strong><em>' + esc(corto(f)) + '</em><a class="mono" href="' + url(n) + '">Ver la lona →</a></div>';
+  }
+  function tarjetaCasa(e){
+    var nombre = CASAS_PLANO[e], gente = [], lonas = [];
+    F.forEach(function(f, i){ (f.personas || []).forEach(function(p){ if (p.casa && claveCasa(p.casa).toLowerCase() === nombre.toLowerCase()) gente.push({ p: p, n: i + 1 }); }); });
+    Object.keys(PL.edificioDeLona).forEach(function(n){ if (PL.edificioDeLona[n] === e && F[n-1].lona && /casa/i.test(F[n-1].lona)) lonas.push(+n); });
+    var html = '<div class="tj-t"><span class="mono">Casa</span><strong>' + esc(nombre) + '</strong>';
+    if (gente.length) html += '<em>' + gente.map(function(g){ return esc(g.p.nombre) + ' <a href="' + url(g.n) + '">' + dos(g.n) + '</a>'; }).join(" · ") + '</em>';
+    if (lonas.length) html += '<em>En su fachada está la lona ' + lonas.map(function(n){ return '<a href="' + url(n) + '">' + dos(n) + '</a>'; }).join(", ") + '</em>';
+    if (!gente.length && !lonas.length) html += '<em>Aún no tenemos a nadie de esta casa en las lonas.</em>';
+    return html + '</div>';
+  }
+  function tocarGeneral(e, svg){
+    var pt = e.target.closest(".pt"), ed = e.target.closest("path[data-e]"), caja = $("g-tarjeta");
+    [].forEach.call(svg.querySelectorAll(".pt.elegido, .con-casa.elegido"), function(el){ el.classList.remove("elegido"); });
+    if (pt) { e.preventDefault(); pt.classList.add("elegido"); caja.innerHTML = '<button type="button" class="tj-x" aria-label="Cerrar">×</button>' + tarjetaLona(+pt.getAttribute("data-n")); }
+    else if (ed && CASAS_PLANO[+ed.getAttribute("data-e")]) { ed.classList.add("elegido"); caja.innerHTML = '<button type="button" class="tj-x" aria-label="Cerrar">×</button>' + tarjetaCasa(+ed.getAttribute("data-e")); }
+    else if (ed && VER_EDIFICIOS) { caja.innerHTML = '<button type="button" class="tj-x" aria-label="Cerrar">×</button><div class="tj-t"><span class="mono">Edificio</span><strong>Número ' + ed.getAttribute("data-e") + '</strong></div>'; }
+    else return;
+    caja.className = "tarjeta on";
+    caja.querySelector(".tj-x").onclick = function(){ caja.className = "tarjeta"; [].forEach.call(svg.querySelectorAll(".elegido"), function(el){ el.classList.remove("elegido"); }); };
+  }
+
+  // ---------- vista general ----------
+  $("g-pueblo").textContent = E.pueblo;
+  $("g-pregunta").textContent = E.pregunta;
+  $("g-texto").innerHTML = E.manifiesto.map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("");
+  $("g-creditos").textContent = E.creditos;
+  $("g-organiza").textContent = E.organiza;
+  $("g-insta").href = "https://www.instagram.com/" + E.instagram + "/";
+  $("g-insta").textContent = "@" + E.instagram;
+  $("g-cuenta").textContent = N + " fotografías";
+  montarMapa($("g-plano"), 0, tocarGeneral);
+  $("g-recorrido").textContent = "Recorrido · " + PL.metros + " m · unos " + minutos(PL.metros) + " minutos";
+  $("g-indice").innerHTML = F.map(function(f, i){
+    return '<li><a href="' + url(i+1) + '"><span class="mono num">' + dos(i+1) + '</span><strong>' + esc(titulo(f, i)) + '</strong><span class="fl">→</span><em>' + esc(corto(f)) + '</em></a></li>';
+  }).join("");
+
+  // índice de casas
+  (function(){
+    var casas = {}, otras = {}, vistos = {};
+    F.forEach(function(f){ (f.personas || []).forEach(function(p){
+      var k = idPersona(p); if (vistos[k]) return; vistos[k] = 1;
+      var item = { p: p, lonas: apariciones[k] };
+      if (p.casa) { var c = claveCasa(p.casa); (casas[c] = casas[c] || { sello: p.casa, gente: [] }).gente.push(item); }
+      else (otras[p.nombre] = otras[p.nombre] || []).push(item);
+    }); });
+    var enlaces = function(l){ return l.map(function(n){ return '<a href="' + url(n) + '">' + dos(n) + '</a>'; }).join(" "); };
+    var html = Object.keys(casas).sort(function(a, b){ return a.localeCompare(b, "es"); }).map(function(c){
+      var C = casas[c];
+      return '<div class="casa-b"><h3><small>Casa</small>' + esc(c.charAt(0).toUpperCase() + c.slice(1)) + '</h3><ul>' + C.gente.map(function(g){
+        return '<li><span>' + esc(g.p.nombre) + '</span>' + '<span>' + enlaces(g.lonas) + '</span></li>';
+      }).join("") + '</ul></div>';
+    }).join("");
+    var resto = [];
+    Object.keys(otras).forEach(function(k){ otras[k].forEach(function(g){ resto.push(g); }); });
+    resto.sort(function(a, b){ return a.p.nombre.localeCompare(b.p.nombre, "es"); });
+    if (resto.length) html += '<div class="casa-b otras"><h3><small>Y también</small>Sin casa anotada</h3><ul>' + resto.map(function(g){
+      return '<li><span>' + esc(g.p.nombre) + (g.p.apellidos ? ' <span class="mono" style="color:var(--gris);font-size:9px">' + esc(g.p.apellidos) + '</span>' : '') + '</span><span>' + enlaces(g.lonas) + '</span></li>';
+    }).join("") + '</ul></div>';
+    $("g-casas").innerHTML = html;
+  })();
+
+  // ---------- ficha ----------
+  var actual = 0;
+  function marcar(j){
+    [].forEach.call(document.querySelectorAll("#f-marcas .marca, #f-personas li"), function(el){ el.classList.toggle("on", el.getAttribute("data-j") === String(j)); });
+  }
+  function ficha(n){
+    actual = n; var f = F[n-1], gente = f.personas || [];
+    $("f-pos").textContent = dos(n) + " / " + dos(N);
+    $("f-num").textContent = dos(n);
+    $("f-etq").textContent = f.hecha ? "Fotografía tomada en" : (f.lona ? "Lona situada en" : "Lona");
+    $("f-lugar").textContent = titulo(f, n-1);
+    $("f-img").src = f.img; $("f-img").alt = "Fotografía de la lona " + n + ": " + corto(f);
+
+    var conPos = gente.filter(function(p){ return p.pos; }).length;
+    $("f-marcas").innerHTML = gente.map(function(p, j){
+      return p.pos ? '<span class="marca" data-j="' + j + '" style="left:' + p.pos[0] + '%;top:' + p.pos[1] + '%">' + (j+1) + '</span>' : "";
+    }).join("");
+    $("f-pie").textContent = gente.length ? gente.length + (gente.length === 1 ? " persona" : " personas") : "Archivo histórico";
+    document.querySelector(".copia figcaption span:last-child").style.visibility = conPos ? "visible" : "hidden";
+
+    if (gente.length) {
+      $("f-personas").innerHTML = '<div class="personas-tit mono"><span>Quién aparece</span><span>De izquierda a derecha</span></div><ol class="personas">' + gente.map(function(p, j){
+        var otras = (apariciones[idPersona(p)] || []).filter(function(x){ return x !== n; });
+        return '<li data-j="' + j + '"><span class="n">' + dos(j+1) + '</span><div><b>' + esc(p.nombre) + '</b>' + (p.casa ? '<span class="casa">' + esc(sello(p.casa)) + '</span>' : '')
+          + (p.apellidos ? '<span class="ape">' + esc(p.apellidos) + '</span>' : '')
+          + (otras.length ? '<span class="otra">También en la lona ' + otras.map(function(x){ return '<a href="' + url(x) + '">' + dos(x) + '</a>'; }).join(", ") + '</span>' : '')
+          + '</div></li>';
+      }).join("") + '</ol>';
+    } else {
+      $("f-personas").innerHTML = '<p class="anonimo">Aún no sabemos quién aparece en esta fotografía. Si reconoces a alguien, cuéntanoslo en <a href="https://www.instagram.com/' + esc(E.instagram) + '/" target="_blank" rel="noopener">@' + esc(E.instagram) + '</a>.</p>';
+    }
+    [].forEach.call(document.querySelectorAll("#f-marcas .marca, #f-personas li"), function(el){
+      var j = el.getAttribute("data-j");
+      el.addEventListener("mouseenter", function(){ marcar(j); });
+      el.addEventListener("click", function(){ marcar(j); });
+    });
+
+    $("f-historia").innerHTML = f.historia ? '<div class="f-historia">' + parrafos(f.historia) + '</div>'
+      : (E.borrador ? '<p class="f-pend mono">Aquí irá la historia de esta fotografía</p>' : "");
+
+    var d = "";
+    if (f.hecha) d += '<div><span class="mono">Tomada en</span><p>' + esc(f.hecha) + '</p></div>';
+    if (f.lona) d += '<div><span class="mono">La lona está en</span><p>' + esc(f.lona) + '</p></div>';
+    $("f-datos").innerHTML = d;
+    $("f-datos-wrap").style.display = d || f.revisar ? "" : "none";
+    $("f-nota").textContent = f.revisar && E.borrador ? "Datos pendientes de confirmar" : "";
+
+    montarMapa($("f-plano"), n, null);
+    if (n < N) { $("f-sig").href = url(n+1); $("f-sig").innerHTML = '<span class="mono">Siguiente lona · ' + dos(n+1) + ' · a ' + PL.tramos[n].metros + ' m</span><strong>' + esc(F[n].lona || titulo(F[n], n)) + '</strong><span class="fl">→</span>'; }
+    else { $("f-sig").href = url(0); $("f-sig").innerHTML = '<span class="mono">Fin del recorrido</span><strong>Volver al proyecto</strong><span class="fl">→</span>'; }
+    $("f-ant").textContent = n > 1 ? "← Lona " + dos(n-1) : "";
+    $("f-ant").href = url(n > 1 ? n-1 : 0);
+    document.title = "Lona " + dos(n) + " · Lo silenzio que conta";
+  }
+
+  // ---------- rutas: la carpeta 06/ abre la lona 6 (window.LONA); la raíz abre la vista general ----------
+  function mostrar(id){
+    ["general","ficha"].forEach(function(v){ var el = $(v); el.classList.remove("on"); if (v === id) { void el.offsetWidth; el.classList.add("on"); } });
+  }
+  function ruta(){
+    var h = decodeURIComponent(location.hash.slice(1)), n = window.LONA || 0;
+    // compatibilidad con los enlaces antiguos tipo #6
+    if (!n && /^\d+$/.test(h) && +h >= 1 && +h <= N) { location.replace(new URL(url(+h), document.baseURI).href); return; }
+    if (n >= 1 && n <= N) { ficha(n); mostrar("ficha"); return; }
+    actual = 0; mostrar("general");
+    var el = h && document.getElementById(h);
+    if (el) setTimeout(function(){ el.scrollIntoView(); }, 0);
+  }
+  window.addEventListener("hashchange", ruta); ruta();
+
+  // guarda la web en el móvil para que el recorrido funcione sin cobertura
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register(new URL("sw.js", document.baseURI).href).catch(function(){});
+  }
+
+  var x0 = null, y0 = null;
+  $("ficha").addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  $("ficha").addEventListener("touchend", function(e){
+    if (x0 === null || !actual) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > 45) return;
+    if (dx < 0 && actual < N) ir(actual + 1);
+    if (dx > 0 && actual > 1) ir(actual - 1);
+  });
+  document.addEventListener("keydown", function(e){
+    if (!actual) return;
+    if (e.key === "ArrowRight" && actual < N) ir(actual + 1);
+    if (e.key === "ArrowLeft" && actual > 1) ir(actual - 1);
+  });
+})();
+</script>
+</body>
+</html>
