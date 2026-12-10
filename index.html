@@ -480,7 +480,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
       <div class="tarjeta" id="g-tarjeta" aria-live="polite"></div>
       <div class="leyenda mono"><span><i style="background:var(--carmin)"></i>Lona</span><span><i class="lin"></i><b id="g-recorrido"></b></span><span><i style="border:1.5px solid var(--tinta)"></i>Referencia</span><span><i style="border:1.5px solid var(--tinta);border-radius:0"></i>Panel del mapa</span>
         <span><i class="ed"></i>Vivienda</span><span><i class="ed o"></i>Corral, almacén u otro uso</span><span><i class="ed d"></i>Deteriorado</span><span><i class="ed r"></i>En ruina</span><span><i class="cv"></i>Curvas de nivel cada 2 m</span></div>
-      <p class="fuente mono">Toca una lona o cualquier edificio · Edificios, usos y direcciones: Dirección General del Catastro · Relieve (MDT 5 m) y foto aérea (PNOA 2024): © Instituto Geográfico Nacional</p>
+      <p class="fuente mono">Toca una lona o cualquier edificio · Edificios, usos y direcciones: Dirección General del Catastro · Relieve (MDT 5 m) y foto aérea de hoy (PNOA 2024): © Instituto Geográfico Nacional · Foto aérea de 1997-98 (OLISTAT): © Instituto Geográfico Nacional</p>
     </section>
 
     <section class="capitulo" id="casas">
@@ -707,7 +707,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   function montarMapa(caja, activo, alTocar){
     caja.innerHTML = '<div class="barra-m"><button type="button" class="m-yo mono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>Dónde estoy</button>'
       + '<div class="mandos"><button type="button" class="m-mas" aria-label="Acercar">+</button><button type="button" class="m-menos" aria-label="Alejar">−</button></div></div>'
-      + '<div class="lienzo">' + plano(activo) + '<div class="capas"><button type="button" class="on" data-c="plano">Plano</button><button type="button" data-c="aereo">Aérea</button></div></div><p class="m-estado mono"></p><p class="m-ayuda mono">Con dos dedos: ampliar y mover el plano</p>';
+      + '<div class="lienzo">' + plano(activo) + '<div class="capas"><button type="button" class="on" data-c="plano">Plano</button><button type="button" data-c="1997">1997</button><button type="button" data-c="hoy">Hoy</button></div></div><p class="m-estado mono"></p><p class="m-ayuda mono">Con dos dedos: ampliar y mover el plano</p>';
     var svg = caja.querySelector(".lienzo svg"), base = vbInicial(activo), vb = base.slice();
     var MAXW = activo ? 150 : PL.ancho, MINW = 28;
     function aplicar(){
@@ -760,7 +760,9 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     caja.querySelector(".m-yo").onclick = function(){ localizar(); };
     [].forEach.call(caja.querySelectorAll(".capas button"), function(b){
       b.onclick = function(){
-        caja.classList.toggle("aereo", b.getAttribute("data-c") === "aereo");
+        var c = b.getAttribute("data-c"), img = svg.querySelector(".aerea");
+        if (img && c !== "plano") img.setAttribute("href", c === "1997" ? "fotos/aereo-1997.jpg" : "fotos/aereo.jpg");
+        caja.classList.toggle("aereo", c !== "plano");
         [].forEach.call(caja.querySelectorAll(".capas button"), function(x){ x.classList.toggle("on", x === b); });
       };
     });
