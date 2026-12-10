@@ -215,6 +215,55 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .casa-b.otras ul{columns:2;column-gap:22px}
 .casa-b.otras li{break-inside:avoid}
 
+/* historia del pueblo */
+.vecinos{margin:44px 0 0;position:relative}
+.vecinos-cab{display:flex;justify-content:space-between;gap:12px;color:var(--gris);border-top:1px solid var(--tinta);padding-top:10px;margin-bottom:6px}
+.vecinos-cab b{font-weight:500;color:var(--tinta)}
+.vecinos svg{display:block;width:100%;height:auto;overflow:visible}
+.vecinos .rej{stroke:var(--linea);stroke-width:1}
+.vecinos .eje{stroke:var(--tinta);stroke-width:1}
+.vecinos .et{font-family:var(--mono);font-size:9px;fill:var(--gris);letter-spacing:.06em}
+.vecinos .area{fill:var(--tinta);opacity:.06}
+.vecinos .lin{fill:none;stroke:var(--tinta);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.vecinos .pto{fill:var(--piedra);stroke:var(--tinta);stroke-width:1.5}
+.vecinos .pto.ult{fill:var(--carmin);stroke:var(--carmin)}
+.vecinos .val{font-family:var(--serif);font-style:italic;font-size:22px;fill:var(--tinta)}
+.vecinos .val.ult{fill:var(--carmin)}
+.vecinos .nota-g{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;fill:var(--carmin)}
+.vecinos .tramo{stroke:var(--carmin);stroke-width:1}
+.vecinos .guia{stroke:var(--tinta);stroke-width:1;stroke-dasharray:2 3;opacity:0}
+.vecinos .guia.on{opacity:.5}
+.vecinos .hit{fill:transparent;cursor:pointer}
+.vecinos .pto.on{fill:var(--tinta)}
+.vecinos.dibuja .lin{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:dibuja 2.2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes dibuja{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.vecinos.dibuja .lin{animation:none;stroke-dashoffset:0}}
+.globo{position:absolute;pointer-events:none;background:var(--tinta);color:var(--piedra);padding:6px 9px 5px;transform:translate(-50%,-100%);margin-top:-12px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.globo.on{opacity:1}
+.globo b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:18px;letter-spacing:0;text-transform:none;margin-left:6px}
+.cifras{margin-top:10px;color:var(--gris)}
+.cifras summary{cursor:pointer;list-style:none}
+.cifras summary::-webkit-details-marker{display:none}
+.cifras summary::before{content:"+ ";color:var(--carmin)}
+.cifras[open] summary::before{content:"− "}
+.cifras table{border-collapse:collapse;margin-top:10px;width:100%;font-family:var(--mono);font-size:11px;color:var(--tinta2)}
+.cifras td,.cifras th{padding:5px 0;border-bottom:1px solid var(--linea);text-align:left;font-weight:400}
+.cifras td+td,.cifras th+th{text-align:right}
+.hitos{list-style:none;margin-top:56px;border-left:1px solid var(--tinta);padding-left:22px}
+.hitos li{position:relative;padding-bottom:30px}
+.hitos li::before{content:"";position:absolute;left:-26.5px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--piedra);border:1px solid var(--tinta)}
+.hitos li.cifra::before{background:var(--carmin);border-color:var(--carmin)}
+.hitos .mono{color:var(--carmin);display:block}
+.hitos h3{font-weight:300;font-style:italic;font-size:28px;line-height:1.08;margin:4px 0 6px}
+.hitos p{color:var(--tinta2);font-size:19px;line-height:1.45}
+.hitos .enl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
+.hitos .enl a{color:var(--carmin);border-bottom:1px solid currentColor}
+.fuentes-h{margin-top:16px;border-top:1px solid var(--linea);padding-top:14px}
+.fuentes-h .mono{color:var(--gris)}
+.fuentes-h ul{list-style:none;margin-top:8px}
+.fuentes-h li{font-size:16px;line-height:1.35;padding:4px 0}
+.fuentes-h a{color:var(--tinta2);border-bottom:1px solid var(--linea)}
+.fuentes-h a:hover{color:var(--carmin)}
 .colofon{margin-top:96px;padding:46px 0 60px;border-top:1px solid var(--tinta);color:var(--tinta2)}
 .colofon dl{display:grid;grid-template-columns:110px 1fr;gap:14px 16px}
 .colofon dt{color:var(--gris);padding-top:4px}
@@ -307,7 +356,8 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 .barra svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
 .barra a.on{color:var(--piedra)}
 .barra a.on::before{content:"";position:absolute;top:0;left:28%;right:28%;height:2px;background:var(--carmin)}
-@media(min-width:760px){.barra{left:50%;right:auto;transform:translateX(-50%);width:520px}}
+@media(min-width:760px){.barra{left:50%;right:auto;transform:translateX(-50%);width:560px}}
+@media(max-width:360px){.barra a{letter-spacing:.1em;font-size:9px}}
 .pie-f{display:flex;justify-content:space-between;gap:16px;padding:22px 0 64px;color:var(--tinta2)}
 .pie-f a:hover{color:var(--carmin)}
 </style>
@@ -357,6 +407,20 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
       <div class="cap-tit"><span class="mono n">III</span><span class="mono">La gente</span><h2>Las casas</h2></div>
       <p class="intro">En el pueblo a cada persona se la conocía por su casa. Aquí están todas las que aparecen en las lonas, y en cuáles salen.</p>
       <div class="casas" id="g-casas"></div>
+    </section>
+
+    <section class="capitulo" id="historia">
+      <div class="cap-tit"><span class="mono n">IV</span><span class="mono">El pueblo</span><h2 id="h-nombre"></h2></div>
+      <div class="texto" id="h-intro"></div>
+      <figure class="vecinos" id="h-vecinos">
+        <div class="vecinos-cab mono"><span><b>Vecinos</b> en cada censo</span><span id="h-rango"></span></div>
+        <div id="h-grafico"></div>
+        <div class="globo mono" id="h-globo"></div>
+        <p class="fuente mono" id="h-fuente-v"></p>
+        <details class="cifras mono"><summary>Ver las cifras</summary><table id="h-tabla"></table></details>
+      </figure>
+      <ol class="hitos" id="h-hitos"></ol>
+      <div class="fuentes-h"><span class="mono">Para saber más</span><ul id="h-fuentes"></ul></div>
     </section>
 
     <footer class="colofon">
@@ -432,6 +496,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 <nav class="barra" aria-label="Secciones">
   <a href="./#delante" data-s="delante"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6"/><rect x="11.5" y="2.5" width="6" height="6"/><rect x="2.5" y="11.5" width="6" height="6"/><rect x="11.5" y="11.5" width="6" height="6"/></svg>Fotos</a>
   <a href="./#plano" data-s="plano"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 4.5l5-2 5 2 5-2v13l-5 2-5-2-5 2z"/><path d="M7.5 2.5v13M12.5 4.5v13"/></svg>Plano</a>
+  <a href="./#historia" data-s="historia"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg>Historia</a>
   <a href="./#proyecto" data-s="proyecto"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14M3 8.5h14M3 12.5h14M3 16.5h8"/></svg>Proyecto</a>
 </nav>
 
@@ -729,6 +794,77 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   montarMapa($("g-plano"), 0, tocarGeneral);
   var subida = 0; for (var k = 1; k <= N; k++) { var dd = desnivel(k); if (dd > 0) subida += dd; }
   $("g-recorrido").textContent = "Recorrido · " + PL.metros + " m · unos " + minutos(PL.metros) + " minutos" + (PL.alturas ? " · sube " + subida + " m" : "");
+  // ---------- historia del pueblo ----------
+  (function(){
+    var Hh = E.historia; if (!Hh) { $("historia").style.display = "none"; return; }
+    $("h-nombre").textContent = Hh.nombre || E.pueblo;
+    $("h-intro").innerHTML = (Hh.intro || []).map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("");
+    var D = Hh.habitantes || [];
+    if (D.length) {
+      var W = 340, Ht = 210, x0 = 30, x1 = 322, yb = 178, yt = 26;
+      var a0 = D[0][0], a1 = D[D.length - 1][0], vmax = 400;
+      var X = function(a){ return x0 + (a - a0) / (a1 - a0) * (x1 - x0); };
+      var Y = function(v){ return yb - v / vmax * (yb - yt); };
+      var g = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Habitantes de ' + esc(E.pueblo) + ' en cada censo, de ' + D[0][1] + ' en ' + a0 + ' a ' + D[D.length-1][1] + ' en ' + a1 + '">';
+      [100, 200, 300, 400].forEach(function(v){ g += '<line class="rej" x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text class="et" x="' + (x0 - 6) + '" y="' + (Y(v) + 3) + '" text-anchor="end">' + v + '</text>'; });
+      g += '<line class="eje" x1="' + x0 + '" x2="' + x1 + '" y1="' + yb + '" y2="' + yb + '"/>';
+      [1900, 1920, 1940, 1960, 1981, 2004].forEach(function(a){ g += '<text class="et" x="' + X(a) + '" y="' + (yb + 16) + '" text-anchor="middle">' + a + '</text>'; });
+      var pts = D.map(function(d){ return [X(d[0]), Y(d[1])]; });
+      g += '<path class="area" d="M' + pts.map(function(q){ return q.join(" "); }).join(" L") + ' L' + x1 + ' ' + yb + ' L' + x0 + ' ' + yb + 'Z"/>';
+      var largo = 0; for (var k = 1; k < pts.length; k++) largo += Math.hypot(pts[k][0] - pts[k-1][0], pts[k][1] - pts[k-1][1]);
+      g += '<path class="lin" style="--l:' + Math.ceil(largo) + '" d="M' + pts.map(function(q){ return q.join(" "); }).join(" L") + '"/>';
+      // el tramo de mayor caída, 1960-1981
+      var i60 = D.findIndex(function(d){ return d[0] === 1960; }), i81 = D.findIndex(function(d){ return d[0] === 1981; });
+      if (i60 >= 0 && i81 >= 0) {
+        var c = Math.round((1 - D[i81][1] / D[i60][1]) * 100);
+        g += '<line class="tramo" x1="' + X(1960) + '" x2="' + X(1981) + '" y1="' + (yt - 6) + '" y2="' + (yt - 6) + '"/><line class="tramo" x1="' + X(1960) + '" x2="' + X(1960) + '" y1="' + (yt - 9) + '" y2="' + (yt - 3) + '"/><line class="tramo" x1="' + X(1981) + '" x2="' + X(1981) + '" y1="' + (yt - 9) + '" y2="' + (yt - 3) + '"/>';
+        g += '<text class="nota-g" x="' + (X(1960) + X(1981)) / 2 + '" y="' + (yt - 12) + '" text-anchor="middle">−' + c + ' % EN 20 AÑOS</text>';
+      }
+      g += '<line class="guia" id="h-guia" x1="0" x2="0" y1="' + yt + '" y2="' + yb + '"/>';
+      D.forEach(function(d, i){
+        var ult = i === D.length - 1;
+        g += '<circle class="pto' + (ult ? ' ult' : '') + '" data-i="' + i + '" cx="' + pts[i][0] + '" cy="' + pts[i][1] + '" r="4"/>';
+      });
+      // etiquetas solo donde cuentan: el principio, el final
+      g += '<text class="val" x="' + (pts[0][0] + 8) + '" y="' + (pts[0][1] - 8) + '">' + D[0][1] + '</text>';
+      g += '<text class="val ult" x="' + (pts[pts.length-1][0] - 6) + '" y="' + (pts[pts.length-1][1] - 12) + '" text-anchor="end">' + D[D.length-1][1] + '</text>';
+      D.forEach(function(d, i){
+        var a = i ? (pts[i][0] + pts[i-1][0]) / 2 : x0 - 4, b = i < D.length - 1 ? (pts[i][0] + pts[i+1][0]) / 2 : x1 + 6;
+        g += '<rect class="hit" data-i="' + i + '" x="' + a + '" y="' + (yt - 20) + '" width="' + (b - a) + '" height="' + (yb - yt + 40) + '"/>';
+      });
+      $("h-grafico").innerHTML = g + '</svg>';
+      $("h-rango").textContent = a0 + " – " + a1;
+      $("h-fuente-v").textContent = "Fuente: " + (Hh.fuenteHabitantes || "");
+      $("h-tabla").innerHTML = '<tr><th>Censo</th><th>Vecinos</th></tr>' + D.map(function(d){ return '<tr><td>' + d[0] + '</td><td>' + d[1] + '</td></tr>'; }).join("");
+      // tocar o pasar por encima: año y vecinos
+      var svgV = $("h-grafico").querySelector("svg"), globo = $("h-globo"), guia = $("h-guia");
+      var ver = function(i){
+        var r = svgV.getBoundingClientRect(), f = $("h-vecinos").getBoundingClientRect(), k = r.width / W;
+        globo.innerHTML = D[i][0] + '<b>' + D[i][1] + ' vecinos</b>';
+        globo.style.left = (r.left - f.left + pts[i][0] * k) + "px"; globo.style.top = (r.top - f.top + pts[i][1] * k) + "px";
+        globo.classList.add("on"); guia.setAttribute("x1", pts[i][0]); guia.setAttribute("x2", pts[i][0]); guia.classList.add("on");
+        [].forEach.call(svgV.querySelectorAll(".pto"), function(c){ c.classList.toggle("on", +c.getAttribute("data-i") === i && i !== D.length - 1); });
+      };
+      var ocultar = function(){ globo.classList.remove("on"); guia.classList.remove("on"); [].forEach.call(svgV.querySelectorAll(".pto.on"), function(c){ c.classList.remove("on"); }); };
+      [].forEach.call(svgV.querySelectorAll(".hit"), function(h){
+        var i = +h.getAttribute("data-i");
+        h.addEventListener("pointerenter", function(){ ver(i); });
+        h.addEventListener("click", function(){ ver(i); });
+      });
+      svgV.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse") ocultar(); });
+      // la línea se dibuja al llegar a ella
+      if ("IntersectionObserver" in window) {
+        var fig = $("h-vecinos"), io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { fig.classList.add("dibuja"); io.disconnect(); } }); }, { threshold: 0.4 });
+        io.observe(fig);
+      }
+    } else $("h-vecinos").style.display = "none";
+    $("h-hitos").innerHTML = (Hh.hitos || []).map(function(h){
+      return '<li' + (/^\d+ vecinos$/.test(h.titulo) ? ' class="cifra"' : '') + '><span class="mono">' + esc(h.cuando) + '</span><h3>' + esc(h.titulo) + '</h3><p>' + esc(h.texto) + '</p>'
+        + (h.enlaces ? '<div class="enl mono">' + h.enlaces.map(function(l){ return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.t) + ' ↗</a>'; }).join("") + '</div>' : '') + '</li>';
+    }).join("");
+    $("h-fuentes").innerHTML = (Hh.fuentes || []).map(function(f){ return '<li><a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.t) + '</a></li>'; }).join("");
+  })();
+
   // índice de casas
   (function(){
     var casas = {}, otras = {}, vistos = {};
@@ -834,7 +970,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   var enlacesBarra = [].slice.call(document.querySelectorAll(".barra a"));
   function marcarBarra(){
     var on = "";
-    if (!actual) ["delante", "proyecto", "plano"].forEach(function(id){ var el = $(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.45) on = id; });
+    if (!actual) ["delante", "proyecto", "plano", "historia"].forEach(function(id){ var el = $(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.45) on = id; });
     if (!actual && !on) on = "delante";
     enlacesBarra.forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-s") === on); });
   }
