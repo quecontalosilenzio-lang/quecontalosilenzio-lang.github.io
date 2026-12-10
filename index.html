@@ -224,6 +224,9 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .vecinos .et{font-family:var(--mono);font-size:9px;fill:var(--gris);letter-spacing:.06em}
 .vecinos .area{fill:var(--tinta);opacity:.06}
 .vecinos .lin{fill:none;stroke:var(--tinta);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.vecinos .lin.padron{stroke-dasharray:3 4;stroke-linecap:butt}
+.vecinos.dibuja .lin.padron{animation:none;stroke-dasharray:3 4;opacity:0;animation:aparece .6s 2s forwards}
+@keyframes aparece{to{opacity:1}}
 .vecinos .pto{fill:var(--piedra);stroke:var(--tinta);stroke-width:1.5}
 .vecinos .pto.ult{fill:var(--carmin);stroke:var(--carmin)}
 .vecinos .val{font-family:var(--serif);font-style:italic;font-size:22px;fill:var(--tinta)}
@@ -257,6 +260,18 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .hitos p{color:var(--tinta2);font-size:19px;line-height:1.45}
 .hitos .enl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
 .hitos .enl a{color:var(--carmin);border-bottom:1px solid currentColor}
+.alrededor{margin:20px 0 44px}
+.alrededor svg{display:block;width:100%;height:auto}
+.alrededor .anillo{fill:none;stroke:var(--linea);stroke-width:1}
+.alrededor .anillo-t{font-family:var(--mono);font-size:8px;fill:var(--gris);letter-spacing:.06em}
+.alrededor .pueblo{fill:var(--carmin)}
+.alrededor .pueblo-t{font-family:var(--serif);font-style:italic;font-size:15px;fill:var(--carmin)}
+.alrededor .par{fill:var(--tinta)}
+.alrededor .par-t{font-family:var(--serif);font-style:italic;font-size:12.5px;fill:var(--tinta2);paint-order:stroke;stroke:var(--piedra);stroke-width:3px;stroke-linejoin:round}
+.alrededor .hito-t{font-family:var(--serif);font-size:15px;fill:var(--tinta);paint-order:stroke;stroke:var(--piedra);stroke-width:3px;stroke-linejoin:round}
+.alrededor .hito-n{font-family:var(--mono);font-size:8px;letter-spacing:.08em;fill:var(--carmin);text-transform:uppercase;paint-order:stroke;stroke:var(--piedra);stroke-width:3px}
+.alrededor .sim{fill:var(--piedra);stroke:var(--tinta);stroke-width:1.3}
+.alrededor .norte{font-family:var(--mono);font-size:9px;fill:var(--tinta)}
 .fuentes-h{margin-top:16px;border-top:1px solid var(--linea);padding-top:14px}
 .fuentes-h .mono{color:var(--gris)}
 .fuentes-h ul{list-style:none;margin-top:8px}
@@ -412,13 +427,18 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
       <div class="cap-tit"><span class="mono n">IV</span><span class="mono">El pueblo</span><h2 id="h-nombre"></h2></div>
       <div class="texto" id="h-intro"></div>
       <figure class="vecinos" id="h-vecinos">
-        <div class="vecinos-cab mono"><span><b>Vecinos</b> en cada censo</span><span id="h-rango"></span></div>
+        <div class="vecinos-cab mono"><span><b>Vecinos</b> del pueblo</span><span id="h-rango"></span></div>
         <div id="h-grafico"></div>
         <div class="globo mono" id="h-globo"></div>
         <p class="fuente mono" id="h-fuente-v"></p>
         <details class="cifras mono"><summary>Ver las cifras</summary><table id="h-tabla"></table></details>
       </figure>
       <ol class="hitos" id="h-hitos"></ol>
+      <figure class="alrededor" id="h-alrededor">
+        <div class="vecinos-cab mono"><span><b>Alrededores</b></span><span>3 km a la redonda</span></div>
+        <div id="h-mapa"></div>
+        <p class="fuente mono">Nombres: OpenStreetMap, a partir del IGN · el norte arriba</p>
+      </figure>
       <div class="fuentes-h"><span class="mono">Para saber más</span><ul id="h-fuentes"></ul></div>
     </section>
 
@@ -806,11 +826,15 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
       var g = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Habitantes de ' + esc(E.pueblo) + ' en cada censo, de ' + D[0][1] + ' en ' + a0 + ' a ' + D[D.length-1][1] + ' en ' + a1 + '">';
       [100, 200, 300, 400].forEach(function(v){ g += '<line class="rej" x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text class="et" x="' + (x0 - 6) + '" y="' + (Y(v) + 3) + '" text-anchor="end">' + v + '</text>'; });
       g += '<line class="eje" x1="' + x0 + '" x2="' + x1 + '" y1="' + yb + '" y2="' + yb + '"/>';
-      [1900, 1920, 1940, 1960, 1981, 2004].forEach(function(a){ g += '<text class="et" x="' + X(a) + '" y="' + (yb + 16) + '" text-anchor="middle">' + a + '</text>'; });
+      [1900, 1925, 1950, 1975, 2000, 2025].filter(function(a){ return a >= a0 && a <= a1; }).forEach(function(a){ g += '<text class="et" x="' + X(a) + '" y="' + (yb + 16) + '" text-anchor="middle">' + a + '</text>'; });
       var pts = D.map(function(d){ return [X(d[0]), Y(d[1])]; });
       g += '<path class="area" d="M' + pts.map(function(q){ return q.join(" "); }).join(" L") + ' L' + x1 + ' ' + yb + ' L' + x0 + ' ' + yb + 'Z"/>';
       var largo = 0; for (var k = 1; k < pts.length; k++) largo += Math.hypot(pts[k][0] - pts[k-1][0], pts[k][1] - pts[k-1][1]);
-      g += '<path class="lin" style="--l:' + Math.ceil(largo) + '" d="M' + pts.map(function(q){ return q.join(" "); }).join(" L") + '"/>';
+      // censos en línea continua; desde padronDesde, padrón en discontinuo
+      var corte = Hh.padronDesde ? D.findIndex(function(d){ return d[0] >= Hh.padronDesde; }) : -1;
+      var tramoC = corte > 0 ? pts.slice(0, corte) : pts, tramoP = corte > 0 ? pts.slice(corte - 1) : [];
+      g += '<path class="lin" style="--l:' + Math.ceil(largo) + '" d="M' + tramoC.map(function(q){ return q.join(" "); }).join(" L") + '"/>';
+      if (tramoP.length) g += '<path class="lin padron" d="M' + tramoP.map(function(q){ return q.join(" "); }).join(" L") + '"/>';
       // el tramo de mayor caída, 1960-1981
       var i60 = D.findIndex(function(d){ return d[0] === 1960; }), i81 = D.findIndex(function(d){ return d[0] === 1981; });
       if (i60 >= 0 && i81 >= 0) {
@@ -833,7 +857,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
       $("h-grafico").innerHTML = g + '</svg>';
       $("h-rango").textContent = a0 + " – " + a1;
       $("h-fuente-v").textContent = "Fuente: " + (Hh.fuenteHabitantes || "");
-      $("h-tabla").innerHTML = '<tr><th>Censo</th><th>Vecinos</th></tr>' + D.map(function(d){ return '<tr><td>' + d[0] + '</td><td>' + d[1] + '</td></tr>'; }).join("");
+      $("h-tabla").innerHTML = '<tr><th>Año</th><th>Vecinos</th></tr>' + D.map(function(d){ return '<tr><td>' + d[0] + (Hh.padronDesde && d[0] >= Hh.padronDesde ? ' · padrón' : ' · censo') + '</td><td>' + d[1] + '</td></tr>'; }).join("");
       // tocar o pasar por encima: año y vecinos
       var svgV = $("h-grafico").querySelector("svg"), globo = $("h-globo"), guia = $("h-guia");
       var ver = function(i){
@@ -860,6 +884,32 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
       return '<li' + (/^\d+ vecinos$/.test(h.titulo) ? ' class="cifra"' : '') + '><span class="mono">' + esc(h.cuando) + '</span><h3>' + esc(h.titulo) + '</h3><p>' + esc(h.texto) + '</p>'
         + (h.enlaces ? '<div class="enl mono">' + h.enlaces.map(function(l){ return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.t) + ' ↗</a>'; }).join("") + '</div>' : '') + '</li>';
     }).join("");
+    // alrededores: cada paraje en su sitio real, con anillos de 1, 2 y 3 km
+    if (Hh.alrededores && Hh.centro) {
+      var Wm = 340, Hm = 340, cxm = Wm / 2, cym = Hm / 2, R = 155, kmR = 3.1;
+      var mx = 111320 * Math.cos(Hh.centro[0] * Math.PI / 180), my = 111320;
+      var pos = function(a){ return [cxm + (a.lon - Hh.centro[1]) * mx / 1000 / kmR * R, cym - (a.lat - Hh.centro[0]) * my / 1000 / kmR * R]; };
+      var m = '<svg viewBox="0 0 ' + Wm + ' ' + Hm + '" role="img" aria-label="Parajes con nombre alrededor del pueblo">';
+      [1, 2, 3].forEach(function(k){ var r = k / kmR * R; m += '<circle class="anillo" cx="' + cxm + '" cy="' + cym + '" r="' + r + '"/><text class="anillo-t" x="' + (cxm + r * 0.71 + 3) + '" y="' + (cym + r * 0.71 + 10) + '">' + k + ' km</text>'; });
+      m += '<path d="M' + (Wm - 18) + ' 28 L' + (Wm - 13) + ' 14 L' + (Wm - 8) + ' 28 Z" fill="var(--tinta)"/><text class="norte" x="' + (Wm - 13) + '" y="40" text-anchor="middle">N</text>';
+      var simbolo = function(tipo, x, y){
+        if (tipo === "torre") return '<rect class="sim" x="' + (x - 4) + '" y="' + (y - 4) + '" width="8" height="8"/>';
+        if (tipo === "ermita") return '<path class="sim" d="M' + x + ' ' + (y - 6) + ' L' + (x + 5) + ' ' + (y - 1) + ' L' + (x + 5) + ' ' + (y + 5) + ' L' + (x - 5) + ' ' + (y + 5) + ' L' + (x - 5) + ' ' + (y - 1) + ' Z"/>';
+        if (tipo === "ruina") return '<rect class="sim" x="' + (x - 4) + '" y="' + (y - 4) + '" width="8" height="8" stroke-dasharray="2 1.5"/>';
+        if (tipo === "cima") return '<path class="par" d="M' + (x - 4.5) + ' ' + (y + 3.5) + ' L' + x + ' ' + (y - 4) + ' L' + (x + 4.5) + ' ' + (y + 3.5) + ' Z"/>';
+        return '<circle class="par" cx="' + x + '" cy="' + y + '" r="2"/>';
+      };
+      Hh.alrededores.forEach(function(a){
+        var q = pos(a), izq = a.lado === "izq" || q[0] > Wm - 90, x = q[0] + (izq ? -8 : 8);
+        var fuerte = a.tipo === "torre" || a.tipo === "ermita" || a.tipo === "ruina";
+        m += simbolo(a.tipo, q[0], q[1]);
+        m += '<text class="' + (fuerte ? 'hito-t' : 'par-t') + '" x="' + x + '" y="' + (q[1] + 4) + '"' + (izq ? ' text-anchor="end"' : '') + '>' + esc(a.t) + '</text>';
+        if (a.nota) m += '<text class="hito-n" x="' + x + '" y="' + (q[1] + 16) + '"' + (izq ? ' text-anchor="end"' : '') + '>' + esc(a.nota) + '</text>';
+      });
+      m += '<circle class="pueblo" cx="' + cxm + '" cy="' + cym + '" r="6"/><text class="pueblo-t" x="' + (cxm - 10) + '" y="' + (cym - 9) + '" text-anchor="end">' + esc(Hh.nombre || E.pueblo) + '</text>';
+      $("h-mapa").innerHTML = m + '</svg>';
+    } else $("h-alrededor").style.display = "none";
+
     $("h-fuentes").innerHTML = (Hh.fuentes || []).map(function(f){ return '<li><a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.t) + '</a></li>'; }).join("");
   })();
 

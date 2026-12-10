@@ -47,24 +47,48 @@ window.EXPO = {
       "Lo que sigue no son recuerdos, sino lo que dicen de él los registros: censos, catastros, museos y vuelos fotográficos. Los recuerdos están en las lonas."
     ],
     // Habitantes del núcleo en cada censo (IAEST, Catálogo de pueblos y municipios de Aragón)
-    habitantes: [[1900, 399], [1910, 350], [1920, 365], [1930, 316], [1940, 309], [1950, 249], [1960, 194], [1970, 110], [1981, 62], [1991, 47], [2001, 42], [2004, 37]],
-    fuenteHabitantes: "Instituto Aragonés de Estadística, Catálogo de pueblos y municipios de Aragón (1900-2004)",
+    habitantes: [[1900, 399], [1910, 350], [1920, 365], [1930, 316], [1940, 309], [1950, 249], [1960, 194], [1970, 110], [1981, 62], [1991, 47], [2001, 42], [2004, 37], [2010, 38], [2015, 30], [2020, 27], [2025, 27]],
+    padronDesde: 2010,   // desde este año la cifra es del padrón (INE), no del censo: se dibuja en discontinuo
+    fuenteHabitantes: "Censos 1900-2004: Instituto Aragonés de Estadística, Catálogo de pueblos y municipios de Aragón. 2010-2025 (en discontinuo): padrón, INE, vía citypopulation.de",
     hitos: [
       { cuando: "Siglos I-II", titulo: "Monte Cillas", texto: "Asentamiento romano ligado a una antigua vía que cruzaba el Pirineo. De esa época quedan restos de inscripciones." },
       { cuando: "Siglo IV", titulo: "Las lápidas de mosaico", texto: "En la necrópolis de Monte Cillas, junto a la ermita del Socorro, aparecieron lápidas paleocristianas hechas de mosaico. La de Macedonio lo representa como el Buen Pastor; la de Rufo, rezando con los brazos alzados. Hoy se conservan en el Museo de Huesca.",
         enlaces: [{ t: "Lápida de Macedonio", url: "https://artsandculture.google.com/asset/mosaic-of-macedonio/RAGhUyQ1eKhJrQ" }, { t: "Lápida de Rufo", url: "https://artsandculture.google.com/asset/rufo-s-tombstone-unknown/NQFGuP8D8BhWnw" }] },
       { cuando: "Siglo a siglo", titulo: "San Miguel Arcángel", texto: "La iglesia parroquial. Sus muros tapiados cuentan las muchas reformas que ha tenido a lo largo del tiempo." },
-      { cuando: "Cada Pentecostés", titulo: "La ermita del Socorro", texto: "Rodeada de almendros. Las fiestas del pueblo se celebran el domingo de Pentecostés, en honor a la Virgen del Socorro." },
-      { cuando: "Sin fecha", titulo: "El molino harinero", texto: "Un catálogo de molinos del Alto Aragón recoge el de Coscojuela, con una muela de 140 cm de diámetro.",
+      { cuando: "Cada Pentecostés", titulo: "La ermita del Socorro", texto: "En el paraje de El Socorro, a unos 2 km al suroeste, rodeada de almendros. Hacia 1845 estaba destruida; hoy es el centro de las fiestas: el domingo de Pentecostés se sube en romería, hay misa y se come al aire libre con los vecinos de Hoz de Barbastro." },
+      { cuando: "Cada 17 de enero", titulo: "La hoguera de San Antón", texto: "Se enciende la hoguera y se bendicen los animales, como en El Grado y Artasona." },
+      { cuando: "Hacia 1845", titulo: "Veinticuatro casas", texto: "El Diccionario de Madoz describe el pueblo «al S. y falda del monte Pisa», de «clima templado y sano». Tiene 24 casas; en la del ayuntamiento hay un cuarto «destinado para cárcel». Hay escuela de niños, «cuyo maestro es el rector», y el cementerio está junto a la iglesia. Sobre el monte quedan «restos de fortificaciones moriscas, mayormente un torreón cuadrado de piedra cantería», y la ermita del Socorro, sobre el monte Cillas, está «en el día destruida». Beben de 2 fuentes; el arroyo Ariño, que solo corre a ratos, riega «un pedacito de huerta» y mueve un molino harinero. Se cosechan granos, vino y aceite. Cuenta 24 vecinos y 120 almas, una cifra que parece corta frente a los 399 habitantes de 1900.",
+        enlaces: [{ t: "Madoz, tomo VII", url: "https://archive.org/details/diccionariogeogr07mado" }] },
+      { cuando: "Sin fecha", titulo: "El molino harinero", texto: "El molino que movía el arroyo Ariño. Un catálogo de molinos del Alto Aragón lo recoge, con una muela de 140 cm de diámetro.",
         enlaces: [{ t: "Ficha del molino", url: "https://elve.net/mol/coscojf.htm" }] },
       { cuando: "1900", titulo: "399 vecinos", texto: "Primer censo del siglo XX. Es la cifra más alta registrada." },
       { cuando: "1956", titulo: "El pueblo desde el aire", texto: "El 23 de febrero y el 19 de julio el vuelo americano fotografía Coscojuela. Son las imágenes aéreas más antiguas que se pueden descargar." },
       { cuando: "1960-1981", titulo: "Se van dos de cada tres", texto: "En veinte años el pueblo pasa de 194 a 62 habitantes." },
       { cuando: "1976", titulo: "Deja de ser municipio", texto: "Por el Decreto 1275/1976, de 7 de mayo, Coscojuela de Fantova se incorpora a El Grado." },
-      { cuando: "2004", titulo: "37 vecinos", texto: "Último dato de la serie histórica. Según el Catastro de hoy, de los 74 edificios del plano, 11 viviendas están deterioradas y 2 edificios en ruina." }
+      { cuando: "2004", titulo: "37 vecinos", texto: "Último dato de la serie de censos del siglo XX." },
+      { cuando: "2025", titulo: "27 vecinos", texto: "Según el padrón. Y según el Catastro, de los 74 edificios del plano, 11 viviendas están deterioradas y 2 edificios en ruina." }
+    ],
+    // Alrededores: parajes con nombre (OpenStreetMap). tipo: torre, ermita, ruina, cima o paraje; lado: "izq" pone el nombre a la izquierda
+    centro: [42.14228, 0.16902],
+    alrededores: [
+      { t: "Pisa", lat: 42.1645, lon: 0.15425, tipo: "torre", nota: "la atalaya" },
+      { t: "El Socorro", lat: 42.13294, lon: 0.14877, tipo: "ermita", nota: "ermita y Monte Cillas" },
+      { t: "Tozal de las Brujas", lat: 42.16898, lon: 0.16504, tipo: "cima" },
+      { t: "Cerro Miragüelo", lat: 42.15631, lon: 0.14284, tipo: "cima" },
+      { t: "Las Eras", lat: 42.13928, lon: 0.16756, tipo: "paraje" },
+      { t: "La Cuesta", lat: 42.14165, lon: 0.16272, tipo: "paraje", lado: "izq" },
+      { t: "Fuenarroya", lat: 42.14816, lon: 0.16866, tipo: "paraje" },
+      { t: "Fuenmayor", lat: 42.14996, lon: 0.16039, tipo: "paraje", lado: "izq" },
+      { t: "Sierra Sancho", lat: 42.14385, lon: 0.18053, tipo: "paraje" },
+      { t: "La Naval", lat: 42.14003, lon: 0.1554, tipo: "paraje", lado: "izq" },
+      { t: "El Pinar", lat: 42.15645, lon: 0.18286, tipo: "paraje" }
     ],
     fuentes: [
       { t: "IAEST · Catálogo de pueblos y municipios de Aragón", url: "https://www.aragon.es/documents/20127/674325/CATALOGO_PUEBLOS.pdf/c4909c73-dd9c-c67e-869d-bb3c81513a92" },
+      { t: "Madoz · Diccionario geográfico-estadístico-histórico, tomo VII (1847)", url: "https://archive.org/details/diccionariogeogr07mado" },
+      { t: "Población 2010-2025 por localidad (INE, citypopulation.de)", url: "https://www.citypopulation.de/en/spain/localities/huesca/22115__el_grado" },
+      { t: "Parajes: OpenStreetMap (nombres del IGN)", url: "https://www.openstreetmap.org/#map=14/42.1423/0.1600" },
+      { t: "Fiestas de Coscojuela y hogueras de San Antón", url: "https://www.festivalesdeespana.com/festival/fiestas-de-coscojuela-de-fantova-el-grado" },
       { t: "IAEST · Modificaciones de municipios, Huesca", url: "https://www.aragon.es/documents/20127/674325/MODIFICACIONES_MUNICIPIOS_ARAGONESES_1900_2001_HUESCA.pdf/2e1f6d3e-b2bf-33d3-0832-769da2b7e5f2" },
       { t: "Universidad de Zaragoza · Mosaicos sepulcrales de Coscojuela", url: "https://zaguan.unizar.es/record/121848/files/texto_completo.pdf" },
       { t: "Turismo Somontano · Coscojuela de Fantova", url: "https://turismosomontano.es/en/things-to-see-and-do/towns/fantovas-coscojuela" },
