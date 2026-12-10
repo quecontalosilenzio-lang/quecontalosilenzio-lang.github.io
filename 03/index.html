@@ -243,6 +243,38 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .sig-c em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--carmin);margin-top:8px}
 .siguiente .fl{position:absolute;right:0;bottom:24px;font-family:var(--mono);font-size:24px;color:var(--carmin);transition:transform .3s}
 .siguiente:hover .fl{transform:translateX(6px)}
+/* introducción: solo la primera vez */
+.intro-o{position:fixed;inset:0;z-index:90;background:var(--piedra);display:flex;flex-direction:column;opacity:0;transition:opacity .45s}
+.intro-o.on{opacity:1}
+.intro-o[hidden]{display:none}
+.io-cab{display:flex;justify-content:space-between;align-items:center;padding:16px var(--m);border-bottom:1px solid var(--linea);color:var(--gris)}
+.io-cab button{border:0;background:none;color:var(--tinta2);cursor:pointer;padding:6px 0 6px 12px}
+.io-pista{flex:1;display:flex;overflow:hidden;min-height:0}
+.io-pasos{display:flex;flex:none;width:300%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.io-paso{width:33.3334%;flex:none;display:flex;flex-direction:column;padding:22px max(var(--m), calc((100vw - 620px) / 2)) 0;min-height:0}
+.io-vis{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.io-vis img.io-portada{max-width:100%;max-height:100%;object-fit:contain;background:#f6f2ea;padding:7px 7px 9px;box-shadow:0 22px 40px -26px #3a281866;filter:sepia(.18)}
+.io-rej{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,300px)}
+.io-rej img{width:100%;aspect-ratio:1;object-fit:cover;background:#f6f2ea;padding:3px;filter:sepia(.15);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.io-rej img:nth-child(5){outline:2px solid var(--carmin);outline-offset:1px}
+.io-paso.on .io-rej img{opacity:1;transform:none}
+.io-plano{width:min(100%,300px);max-height:100%}
+.io-plano .casa-txt{display:none}
+.io-plano svg{display:block;width:100%;height:auto;max-height:42vh}
+.io-plano .ruta{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2.6s ease .3s}
+.io-paso.on .io-plano .ruta{stroke-dashoffset:0}
+.io-paso .mono{color:var(--carmin)}
+.io-paso h2{font-weight:300;font-style:italic;font-size:clamp(34px,9.4vw,48px);line-height:1.02;letter-spacing:-.01em;margin:8px 0 12px}
+.io-paso p{color:var(--tinta2);font-size:20px;line-height:1.4}
+.io-pie{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px var(--m) calc(22px + env(safe-area-inset-bottom));max-width:620px;width:100%;margin:0 auto}
+.io-puntos{display:flex;gap:6px}
+.io-puntos i{width:22px;height:2px;background:var(--linea);transition:background .3s}
+.io-puntos i.on{background:var(--carmin)}
+.io-sig{background:var(--tinta);color:var(--piedra);border:0;padding:15px 20px 14px;cursor:pointer;display:flex;align-items:center;gap:12px}
+.io-sig b{font-weight:400;font-size:15px;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){.intro-o,.io-pasos,.io-rej img,.io-plano .ruta{transition:none}}
+.colofon .ver-intro{border:0;background:none;color:inherit;font:inherit;border-bottom:1px solid var(--linea);cursor:pointer;padding:0}
+
 /* barra fija abajo: siempre a mano con el pulgar */
 body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:var(--tinta);color:var(--piedra);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -10px 30px -18px #000a}
@@ -308,6 +340,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
         <dt class="mono">Fotografía</dt><dd>Antonio Buil · FotoNosotros, y archivos de las vecinas y vecinos</dd>
         <dt class="mono">Con el apoyo</dt><dd>Gobierno de Aragón</dd>
         <dt class="mono">Síguenos</dt><dd><a id="g-insta" target="_blank" rel="noopener"></a></dd>
+        <dt class="mono">Cómo funciona</dt><dd><button type="button" class="ver-intro" id="g-ver-intro">Ver la introducción</button></dd>
       </dl>
     </footer>
   </div>
@@ -345,6 +378,31 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     <div class="pie-f mono"><a id="f-ant"></a><a href="./#delante">Todas las fotos</a></div>
   </div>
 </main>
+
+<div class="intro-o" id="intro" hidden role="dialog" aria-modal="true" aria-label="Cómo funciona">
+  <div class="io-cab mono"><span id="io-n">01 / 03</span><button type="button" class="mono" id="io-saltar">Saltar</button></div>
+  <div class="io-pista"><div class="io-pasos" id="io-pasos">
+    <section class="io-paso">
+      <div class="io-vis"><img class="io-portada" src="fotos/portada.jpg" alt=""></div>
+      <span class="mono">Bienvenida · Coscojuela de Fantova</span>
+      <h2>Las fotos vuelven a sus calles</h2>
+      <p>Quince fotografías del archivo del pueblo cuelgan en los sitios donde se hicieron, o muy cerca.</p>
+    </section>
+    <section class="io-paso">
+      <div class="io-vis"><div class="io-rej" id="io-rej"></div></div>
+      <span class="mono">Delante de una lona</span>
+      <h2>Toca la foto que tienes delante</h2>
+      <p>Verás quién aparece, de qué casa es y la historia de ese momento.</p>
+    </section>
+    <section class="io-paso">
+      <div class="io-vis"><div class="io-plano" id="io-plano"></div></div>
+      <span class="mono">El recorrido</span>
+      <h2>Sigue el plano de lona en lona</h2>
+      <p>Cada foto te dice dónde está la siguiente. Funciona aunque no haya cobertura.</p>
+    </section>
+  </div></div>
+  <div class="io-pie"><div class="io-puntos" id="io-puntos"><i class="on"></i><i></i><i></i></div><button type="button" class="io-sig mono" id="io-sig">Siguiente <b>→</b></button></div>
+</div>
 
 <nav class="barra" aria-label="Secciones">
   <a href="./#delante" data-s="delante"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6"/><rect x="11.5" y="2.5" width="6" height="6"/><rect x="2.5" y="11.5" width="6" height="6"/><rect x="11.5" y="11.5" width="6" height="6"/></svg>Fotos</a>
@@ -718,6 +776,45 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     enlacesBarra.forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-s") === on); });
   }
   window.addEventListener("scroll", marcarBarra, { passive: true }); marcarBarra();
+
+  // introducción: la primera vez que se entra a la portada (y desde «Ver la introducción»)
+  (function(){
+    var o = $("intro"), paso = 0, pasos = o.querySelectorAll(".io-paso"), x0 = null, montada = false;
+    function montar(){
+      if (montada) return; montada = true;
+      $("io-rej").innerHTML = F.slice(0, 6).map(function(f, i){ return '<img src="' + esc(f.img) + '" alt="" style="transition-delay:' + (0.08 * i + 0.15) + 's">'; }).join("");
+      $("io-plano").innerHTML = plano(0);
+    }
+    function ver(k){
+      paso = k;
+      $("io-pasos").style.transform = "translateX(" + (-100 / 3 * k) + "%)";
+      [].forEach.call(pasos, function(el, i){ el.classList.toggle("on", i === k); el.setAttribute("aria-hidden", i !== k); });
+      [].forEach.call($("io-puntos").children, function(el, i){ el.classList.toggle("on", i <= k); });
+      $("io-n").textContent = dos(k + 1) + " / 03";
+      $("io-sig").innerHTML = k < 2 ? 'Siguiente <b>→</b>' : 'Empezar <b>→</b>';
+    }
+    function abrir(){
+      montar(); o.hidden = false; document.documentElement.style.overflow = "hidden";
+      ver(0); requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.classList.add("on"); }); });
+    }
+    function cerrar(){
+      try { localStorage.setItem("lsqc-intro", "1"); } catch(e){}
+      o.classList.remove("on"); document.documentElement.style.overflow = "";
+      setTimeout(function(){ o.hidden = true; }, 450);
+      var d = $("delante"); if (d && !actual) d.scrollIntoView({ behavior: "smooth" });
+    }
+    $("io-sig").onclick = function(){ if (paso < 2) ver(paso + 1); else cerrar(); };
+    $("io-saltar").onclick = cerrar;
+    $("g-ver-intro").onclick = abrir;
+    o.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, { passive: true });
+    o.addEventListener("touchend", function(e){
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (dx < -50 && paso < 2) ver(paso + 1); else if (dx > 50 && paso > 0) ver(paso - 1);
+    });
+    document.addEventListener("keydown", function(e){ if (!o.hidden && e.key === "Escape") cerrar(); });
+    var yaVista = false; try { yaVista = !!localStorage.getItem("lsqc-intro"); } catch(e){}
+    if (!actual && !yaVista && !location.hash) abrir();
+  })();
 
   // guarda la web en el móvil para que el recorrido funcione sin cobertura
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {

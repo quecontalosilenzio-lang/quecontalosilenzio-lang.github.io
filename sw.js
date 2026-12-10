@@ -1,6 +1,6 @@
 // Guarda la web en el móvil la primera vez que se abre, para que el recorrido funcione sin cobertura.
 // Generado por herramientas/publicar.py; no editar a mano.
-const VERSION = "lsqc-3ed81de160";
+const VERSION = "lsqc-0162d2c41b";
 const ARCHIVOS = [
   "./",
   "index.html",
