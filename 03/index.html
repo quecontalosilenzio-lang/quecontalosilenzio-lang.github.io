@@ -425,6 +425,41 @@ h1 i{display:block;font-weight:300;padding-left:.42em;color:var(--carmin)}
 .f-historia p:first-child{font-size:25px;line-height:1.4;color:var(--tinta)}
 .f-pend{margin-top:40px;border-left:1px solid var(--carmin);padding:2px 0 2px 16px;color:var(--gris)}
 .bloque{margin-top:56px}
+/* ---- pasaporte de sellos ---- */
+.sello{display:block;width:100%;height:auto;color:var(--carmin);overflow:visible}
+.sello text{fill:currentColor;font-family:var(--mono);font-weight:500}
+.pasaporte{margin-top:34px;background:#f3eee4;border:1px solid #d6ccbb;padding:18px 16px 16px;box-shadow:inset 0 0 0 4px #f3eee4,inset 0 0 0 5px #e0d7c7}
+.pasa-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.pasa-cab h3{font-weight:400;font-style:italic;font-size:24px;line-height:1}
+.pasa-cab span{color:var(--gris)}
+.sellos{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px}
+.sellos a{display:block;position:relative;aspect-ratio:1}
+.sellos .hueco{position:absolute;inset:6%;border:1px dashed #b9ad98;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:#a89c88}
+.sellos .sello{position:absolute;inset:0}
+.pasa-pie{margin-top:12px;color:var(--tinta2);font-size:16px;line-height:1.35;font-style:italic}
+.f-sello{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center}
+.f-sello .ranura{position:relative;width:132px;height:132px;border:0;background:none;padding:0;cursor:pointer;color:var(--carmin)}
+.f-sello .ranura .hueco{position:absolute;inset:4px;border:1.5px dashed #b9ad98;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);transition:border-color .2s,color .2s}
+.f-sello .ranura .hueco svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.f-sello .ranura:hover .hueco,.f-sello .ranura:focus-visible .hueco{border-color:var(--carmin);color:var(--carmin)}
+.f-sello .ranura .sello{position:absolute;inset:0}
+.f-sello p{font-size:18px;line-height:1.35;color:var(--tinta2)}
+.f-sello p b{font-weight:500;color:var(--tinta)}
+.f-sello p a{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--carmin)}
+.sello.cae{animation:cae .5s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes cae{0%{opacity:0;transform:scale(1.9) translateY(-18px)}55%{opacity:1;transform:scale(.93)}100%{opacity:1;transform:scale(1)}}
+.f-sello.golpe{animation:golpe .32s .26s ease-out}
+@keyframes golpe{0%,100%{transform:none}30%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.sello.cae,.f-sello.golpe{animation:none}}
+/* ---- la copia en la mano: responde al mover el móvil ---- */
+.copia .marco{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 1px 0 #00000014,calc(var(--sx,0) * 1px) calc(22px + var(--sy,0) * 1px) 40px -26px #3a281866;will-change:transform}
+.copia .brillo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#fffaf0 50%,transparent 62%);background-size:300% 300%;background-position:var(--bx,50%) var(--by,50%);mix-blend-mode:soft-light;opacity:var(--bo,0);transition:opacity .6s}
+.mover{border:0;background:none;padding:0;cursor:pointer;color:var(--carmin);font:inherit;letter-spacing:inherit;text-transform:inherit}
+/* ---- aviso al llegar ---- */
+.guia{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.guia .m-yo svg{width:16px;height:16px}
+.guia p{color:var(--gris);font-size:15px;line-height:1.3;font-style:italic;min-width:0;flex:1}
+.aviso.enlace{pointer-events:auto;cursor:pointer}
 .bloque-tit{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--tinta);padding-top:10px;margin-bottom:20px}
 .bloque-tit a,.bloque-tit span+span{color:var(--gris)}
 .datos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -504,7 +539,13 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
       <p class="intro">Tócala y verás quién aparece, dónde se hizo y su historia.</p>
       <div class="progreso mono" id="g-progreso"></div>
       <ol class="miniaturas" id="g-mini"></ol>
+      <div class="guia"><button type="button" class="m-yo mono" id="g-guia"></button><p id="g-guia-t"></p></div>
       <div class="cercana"><button type="button" class="m-yo mono" id="g-cerca-b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>La más cercana</button><p id="g-cerca"></p></div>
+      <div class="pasaporte" id="pasaporte">
+        <div class="pasa-cab"><h3>Tu pasaporte</h3><span class="mono" id="g-pasa-n"></span></div>
+        <ol class="sellos" id="g-sellos"></ol>
+        <p class="pasa-pie" id="g-pasa-pie"></p>
+      </div>
     </section>
   </div>
   <figure class="foto" id="proyecto" style="margin-top:84px">
@@ -587,8 +628,8 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     </div>
 
     <figure class="copia sube d1">
-      <div class="marco"><img id="f-img" alt=""><div class="capa" id="f-marcas"></div></div>
-      <figcaption class="mono"><span id="f-pie"></span><span>Toca un nombre</span></figcaption>
+      <div class="marco"><img id="f-img" alt=""><div class="capa" id="f-marcas"></div><div class="brillo" aria-hidden="true"></div></div>
+      <figcaption class="mono"><span id="f-pie"></span><button type="button" class="mover" id="f-mover" hidden>Mueve el móvil</button><span>Toca un nombre</span></figcaption>
     </figure>
 
     <div class="sube d2" id="f-personas"></div>
@@ -601,11 +642,17 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     </section>
 
     <section class="bloque">
+      <div class="bloque-tit mono"><span>Tu pasaporte</span><span id="f-sello-n"></span></div>
+      <div class="f-sello" id="f-sello"></div>
+    </section>
+
+    <section class="bloque">
       <div class="bloque-tit mono"><span>Dónde estás</span><a href="./#plano">Plano completo →</a></div>
       <div class="plano mapa" id="f-plano"></div>
     </section>
 
     <a class="siguiente" id="f-sig"></a>
+    <div class="guia"><button type="button" class="m-yo mono" id="f-guia"></button><p id="f-guia-t"></p></div>
     <div class="pie-f mono"><a id="f-ant"></a><a href="./#delante">Todas las fotos</a></div>
   </div>
 </main>
@@ -654,6 +701,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 <script>window.LONA = 3;</script>
 <script src="datos.js"></script>
 <script src="plano.js"></script>
+<script src="sellos.js"></script>
 <script>
 (function(){
   var E = window.EXPO, F = E.fotos, N = F.length, PL = window.PLANO;
@@ -690,6 +738,79 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     (lista || VISTAS).forEach(function(n){ (F[n-1] && F[n-1].personas || []).forEach(function(p){ var k = idPersona(p); if (!vistos[k]) { vistos[k] = 1; nombres.push(p.nombre); } }); });
     return nombres;
   }
+  // ---------- pasaporte de sellos ----------
+  var SELLADOS = (function(){ try { return JSON.parse(localStorage.getItem("lsqc-sellos")) || {}; } catch(e){ return {}; } })();
+  var nSellos = function(){ return Object.keys(SELLADOS).length; };
+  var ROMANO = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+  function selloSVG(n, cuando, sufijo){
+    var S = window.SELLOS[n-1], id = "s" + n + (sufijo || ""), f = cuando ? new Date(cuando) : null;
+    var rot = [-9, 6, -4, 11, -7, 3, -12, 8, -3, 10, -6, 5, -10, 7, -5][n-1];
+    var abajo = ("Lona " + dos(n) + " · " + S.t).toUpperCase();
+    return '<svg class="sello" viewBox="0 0 100 100" role="img" aria-label="Sello de la lona ' + dos(n) + ': ' + esc(S.t) + '"><defs>'
+      + '<filter id="tin' + id + '" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="' + (n * 7) + '" result="r"/>'
+      + '<feColorMatrix in="r" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.5" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="g"/>'
+      + '<feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="1" seed="' + n + '" result="w"/><feDisplacementMap in="g" in2="w" scale="1.6"/></filter>'
+      + '<path id="arr' + id + '" d="M50 50m-39 0a39 39 0 1 1 78 0"/><path id="aba' + id + '" d="M50 50m-42.6 0a42.6 42.6 0 1 0 85.2 0"/></defs>'
+      + '<g transform="rotate(' + rot + ' 50 50)" filter="url(#tin' + id + ')">'
+      + '<circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="1.1"/>'
+      + '<text font-size="7.4" letter-spacing="1.6" text-anchor="middle"><textPath href="#arr' + id + '" startOffset="50%">COSCOJUELA DE FANTOVA</textPath></text>'
+      + '<text font-size="6" letter-spacing=".9" text-anchor="middle"><textPath href="#aba' + id + '" startOffset="50%">' + esc(abajo) + '</textPath></text>'
+      + '<g transform="translate(28.2 17.5) scale(.68)" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">'
+      + S.p.map(function(d){ return '<path d="' + d + '"/>'; }).join("") + (S.f || []).map(function(d){ return '<path d="' + d + '" fill="currentColor" stroke="none"/>'; }).join("") + '</g>'
+      + (f ? '<text x="50" y="74.5" font-size="5.8" letter-spacing=".8" text-anchor="middle">' + f.getDate() + "." + ROMANO[f.getMonth()] + "." + String(f.getFullYear()).slice(2) + '</text>' : '')
+      + '</g></svg>';
+  }
+  // golpe de tampón: un ruido grave muy corto (sin archivos de sonido)
+  var AUD = null;
+  function audio(){ try { AUD = AUD || new (window.AudioContext || window.webkitAudioContext)(); if (AUD.state === "suspended") AUD.resume(); } catch(e){} return AUD; }
+  function golpe(){
+    var a = audio(); if (!a) return;
+    var t = a.currentTime, n = Math.floor(a.sampleRate * .12), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    var r = a.createBufferSource(); r.buffer = b; var fl = a.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 700;
+    var g = a.createGain(); g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.001, t + .12);
+    r.connect(fl); fl.connect(g); g.connect(a.destination); r.start(t);
+    var o = a.createOscillator(), g2 = a.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(55, t + .1);
+    g2.gain.setValueAtTime(.7, t); g2.gain.exponentialRampToValueAtTime(.001, t + .14); o.connect(g2); g2.connect(a.destination); o.start(t); o.stop(t + .15);
+  }
+  function campana(){
+    var a = audio(); if (!a) return; var t = a.currentTime;
+    [[660, .35], [990, .18], [1320, .1]].forEach(function(p){
+      var o = a.createOscillator(), g = a.createGain(); o.frequency.value = p[0]; g.gain.setValueAtTime(p[1], t); g.gain.exponentialRampToValueAtTime(.001, t + 1.4);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 1.5);
+    });
+  }
+  function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+  function pintarSelloFicha(n, recien){
+    var hecho = SELLADOS[n], k = nSellos();
+    $("f-sello-n").textContent = "Sello " + dos(n) + " de " + dos(N);
+    var ranura = '<button type="button" class="ranura" id="f-sellar" aria-label="' + (hecho ? "Sello de la lona " + dos(n) : "Sellar el pasaporte") + '">'
+      + (hecho ? selloSVG(n, hecho, "f").replace('class="sello"', 'class="sello' + (recien ? ' cae' : '') + '"')
+               : '<span class="hueco"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4h10v6c0 2 3 3 3 6v3H8v-3c0-3 3-4 3-6z"/><path d="M6 19h20v4H6z"/><path d="M6 28h20"/></svg>Sellar</span>')
+      + '</button>';
+    var txt = hecho
+      ? (k >= N ? '<b>Pasaporte completo.</b> Tienes los ' + N + ' sellos de Coscojuela.' : '<b>Sellado.</b> Llevas ' + k + (k === 1 ? ' sello' : ' sellos') + ' de ' + N + '.') + '<br><a href="' + url(0) + '#pasaporte">Ver tu pasaporte →</a>'
+      : 'Cada lona tiene su sello, con algo de Coscojuela. <b>Toca el círculo</b> para ponerlo en tu pasaporte.';
+    $("f-sello").innerHTML = ranura + '<p>' + txt + '</p>';
+    if (!hecho) $("f-sellar").addEventListener("click", function(){
+      SELLADOS[n] = Date.now(); try { localStorage.setItem("lsqc-sellos", JSON.stringify(SELLADOS)); } catch(e){}
+      golpe(); vibrar(40);
+      pintarSelloFicha(n, true);
+      var c = $("f-sello"); c.classList.remove("golpe"); void c.offsetWidth; c.classList.add("golpe");
+    });
+  }
+  function pintarPasaporte(){
+    var k = nSellos();
+    $("g-pasa-n").textContent = k + " / " + N;
+    $("g-sellos").innerHTML = F.map(function(f, i){
+      var n = i + 1;
+      return '<li><a href="' + url(n) + '" aria-label="Lona ' + dos(n) + '">' + (SELLADOS[n] ? selloSVG(n, SELLADOS[n], "g") : '<span class="hueco">' + dos(n) + '</span>') + '</a></li>';
+    }).join("");
+    $("g-pasa-pie").textContent = k >= N ? "Pasaporte completo. Has recorrido Coscojuela entera."
+      : k ? "Te faltan " + (N - k) + ". Cada lona tiene el suyo: búscalo al final de su historia."
+      : "Cada lona tiene un sello con algo de Coscojuela: la oliva, la fuente, lo forno, la torre de San Miguel… Sella tu pasaporte en cada una.";
+  }
+
   function marcarVista(n){ if (VISTAS.indexOf(n) < 0) { VISTAS.push(n); try { localStorage.setItem("lsqc-vistas", JSON.stringify(VISTAS)); } catch(e){} } }
   function titulo(f, i){ return f.hecha || f.lona || ("Lona " + dos(i+1)); }
 
@@ -966,6 +1087,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   $("g-insta").href = "https://www.instagram.com/" + E.instagram + "/";
   $("g-insta").textContent = "@" + E.instagram;
   $("g-cuenta").textContent = N + " fotografías";
+  pintarPasaporte();
   if (VISTAS.length) {
     var tr = ""; for (var k = 1; k <= N; k++) tr += '<i' + (VISTAS.indexOf(k) >= 0 ? ' class="si"' : '') + '></i>';
     var nc = conocidos().length;
@@ -1267,6 +1389,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
     $("f-datos-wrap").style.display = d || f.revisar ? "" : "none";
     $("f-nota").textContent = f.revisar && E.borrador ? "Datos pendientes de confirmar" : "";
 
+    pintarSelloFicha(n, false);
     var antes = conocidos().length, eraNueva = VISTAS.indexOf(n) < 0;
     marcarVista(n);
     HILO_NUEVO = eraNueva && n > 1 && VISTAS.indexOf(n - 1) >= 0;
@@ -1306,11 +1429,81 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 
   // ---------- aviso discreto ----------
   var avisoT = null;
-  function avisar(titulo, sub){
+  function avisar(titulo, sub, destino, ya){
     var a = $("aviso"); a.innerHTML = '<b>' + esc(titulo) + '</b><span>' + esc(sub) + '</span>';
-    setTimeout(function(){ a.classList.add("on"); }, 900);
+    a.classList.toggle("enlace", !!destino); a.onclick = destino ? function(){ location.href = destino; } : null;
+    setTimeout(function(){ a.classList.add("on"); }, ya ? 0 : 900);
     clearTimeout(avisoT); avisoT = setTimeout(function(){ a.classList.remove("on"); }, 5200);
   }
+
+  // ---------- la copia en la mano: la foto responde al mover el móvil ----------
+  (function(){
+    if (!$("ficha") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var marco = document.querySelector(".copia .marco"), base = null, obj = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, anim = false;
+    function pinta(){
+      cur.x += (obj.x - cur.x) * .12; cur.y += (obj.y - cur.y) * .12;
+      marco.style.setProperty("--rx", (-cur.y).toFixed(2) + "deg"); marco.style.setProperty("--ry", cur.x.toFixed(2) + "deg");
+      marco.style.setProperty("--sx", (-cur.x * 1.6).toFixed(1)); marco.style.setProperty("--sy", (cur.y * 1.2).toFixed(1));
+      marco.style.setProperty("--bx", (50 + cur.x * 4).toFixed(1) + "%"); marco.style.setProperty("--by", (50 + cur.y * 4).toFixed(1) + "%");
+      if (Math.abs(obj.x - cur.x) > .02 || Math.abs(obj.y - cur.y) > .02) requestAnimationFrame(pinta); else anim = false;
+    }
+    function mueve(x, y){ obj.x = Math.max(-9, Math.min(9, x)); obj.y = Math.max(-9, Math.min(9, y)); if (!anim) { anim = true; requestAnimationFrame(pinta); } }
+    function orienta(e){
+      if (e.beta == null) return;
+      if (!base) { base = { b: e.beta, g: e.gamma }; marco.style.setProperty("--bo", ".55"); $("f-mover").hidden = true; }
+      base.b += (e.beta - base.b) * .004; base.g += (e.gamma - base.g) * .004;   // se recentra poco a poco
+      mueve((e.gamma - base.g) * .5, (e.beta - base.b) * .5);
+    }
+    var D = window.DeviceOrientationEvent;
+    if (D) window.addEventListener("deviceorientation", orienta);
+    if (D && typeof D.requestPermission === "function" && ("ontouchstart" in window)) {   // iPhone (y algunos navegadores): hay que pedir permiso con un toque
+      var b = $("f-mover"); b.hidden = false;
+      b.addEventListener("click", function(){ D.requestPermission().then(function(r){ if (r === "granted") b.hidden = true; }).catch(function(){}); });
+    }
+    // con ratón: inclina al pasar por encima
+    marco.addEventListener("mousemove", function(e){ var r = marco.getBoundingClientRect(); marco.style.setProperty("--bo", ".55"); mueve(((e.clientX - r.left) / r.width - .5) * 12, ((e.clientY - r.top) / r.height - .5) * 12); });
+    marco.addEventListener("mouseleave", function(){ mueve(0, 0); });
+  })();
+
+  // ---------- aviso al llegar: el móvil vibra cerca de una lona ----------
+  var guiaId = null, AVISADAS = (function(){ try { return JSON.parse(sessionStorage.getItem("lsqc-avisadas")) || []; } catch(e){ return []; } })();
+  function guiaBotones(estado){
+    var on = guiaId !== null;
+    ["g", "f"].forEach(function(k){
+      var b = $(k + "-guia"); if (!b) return;
+      b.classList.toggle("on", on);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 9v6M21 9v6M1 11v2M23 11v2"/></svg>' + (on ? "Te aviso al llegar" : "Avísame al llegar");
+      $(k + "-guia-t").textContent = estado || (on ? "Puedes guardar el móvil: vibrará cuando pases junto a una lona." : "Vibra y suena cuando pases junto a una lona.");
+    });
+  }
+  function guiaPos(p){
+    var G = PL.geo, x = (p.coords.longitude - G.lon0) * G.mx, y = (G.lat0 - p.coords.latitude) * G.my;
+    var umbral = Math.max(12, Math.min(p.coords.accuracy || 20, 25)), mejor = null;
+    PL.puntos.forEach(function(q, i){ var d = Math.hypot(q[0] - x, q[1] - y); if (d < umbral && (!mejor || d < mejor.d)) mejor = { n: i + 1, d: d }; });
+    if (!mejor || mejor.n === actual || AVISADAS.indexOf(mejor.n) >= 0) return;
+    AVISADAS.push(mejor.n); try { sessionStorage.setItem("lsqc-avisadas", JSON.stringify(AVISADAS)); } catch(e){}
+    vibrar([70, 50, 70]); campana();
+    avisar("Estás en la lona " + dos(mejor.n), SELLADOS[mejor.n] ? "Toca para volver a verla" : "Toca para ver su historia y sellarla", url(mejor.n), true);
+  }
+  function guiaEmpezar(){
+    if (!navigator.geolocation) { guiaBotones("Este móvil no permite ver la posición"); return; }
+    guiaId = navigator.geolocation.watchPosition(function(p){ guiaBotones(); guiaPos(p); }, function(err){
+      if (err.code !== 1) { guiaBotones("Buscando la señal del GPS…"); return; }   // fallo pasajero: se sigue escuchando
+      if (guiaId !== null) navigator.geolocation.clearWatch(guiaId); guiaId = null;
+      try { localStorage.removeItem("lsqc-guia"); } catch(e){}
+      guiaBotones("Sin permiso para ver tu posición: actívalo en el navegador");
+    }, { enableHighAccuracy: true, maximumAge: 4000, timeout: 30000 });
+    try { localStorage.setItem("lsqc-guia", "1"); } catch(e){}
+    guiaBotones();
+  }
+  function guiaParar(){ if (guiaId !== null) navigator.geolocation.clearWatch(guiaId); guiaId = null; try { localStorage.removeItem("lsqc-guia"); } catch(e){} guiaBotones(); }
+  ["g-guia", "f-guia"].forEach(function(id){ var b = $(id); if (b) b.addEventListener("click", function(){ audio(); vibrar(1); if (guiaId === null) guiaEmpezar(); else guiaParar(); }); });
+  guiaBotones();
+  // si ya estaba activado en otra lona, sigue (el permiso ya está dado); el sonido se desbloquea con el primer toque
+  if (localStorage.getItem("lsqc-guia") === "1" && navigator.permissions) {
+    navigator.permissions.query({ name: "geolocation" }).then(function(r){ if (r.state === "granted") guiaEmpezar(); }).catch(function(){});
+  }
+  document.addEventListener("pointerdown", function(){ if (guiaId !== null) audio(); }, { once: true });
 
   // ---------- la huella: el recorrido como imagen ----------
   var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
